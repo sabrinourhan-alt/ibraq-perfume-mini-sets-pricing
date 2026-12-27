@@ -1,0 +1,13 @@
+# built again by the scripts
+site/
+*.log
+ar/*
+!ar/items.json
+!ar/post/
+!ar/r/
+ar/r/*
+!ar/r/.gitkeep
+node_modules/
+__pycache__/
+.env*
+.DS_Store

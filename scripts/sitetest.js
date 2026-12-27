@@ -1,0 +1,42 @@
+const {chromium} = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const root = process.argv[2];
+(async () => {
+  const srv = http.createServer((q, r) => {
+    const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
+    fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, {'content-type': f.endsWith('.jpg') ? 'image/jpeg' : 'text/html; charset=utf-8'}); r.end(d); });
+  });
+  await new Promise(r => srv.listen(0, r));
+  const base = `http://localhost:${srv.address().port}/`;
+  const b = await chromium.launch();
+  const run = async (w, l) => {
+    const p = await b.newPage({viewport: {width: w, height: 800}, reducedMotion: 'reduce'});
+    p.setDefaultTimeout(8000);
+    p.on('pageerror', e => console.log('ERR', e.message));
+    p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(base) && !/favicon/.test(r.url())) console.log('MISSING', r.url()); });
+    const ok = (n, c) => { if (!c) console.log('FAIL', w, l, n); };
+    const txt = async () => new URL(await p.getAttribute('#send', 'href')).searchParams.get('text');
+    await p.goto(base);
+    await p.click(`#lang [data-l=${l}]`);
+    const pics = await p.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map(i => i.decode())); return document.images.length; });
+    ok('pics', pics === 46);
+    await p.click('.add[data-k="mexican-tobacco|100"]');
+    await p.click('.add[data-k="grey-pearl|50"]');
+    ok('no delivery', (await txt()).endsWith('$69'));
+    await p.click('#ship');
+    ok('delivery', (await txt()).includes('* $73'));
+    if (w === 390) console.log(await txt());
+    await p.reload();
+    ok('remembered', (await txt()).includes('* $73') && await p.getAttribute('html', 'lang') === l);
+    await p.click('#filter>summary'); await p.click('#filt [data-v="50"]'); ok('size', await p.locator('.card').count() === 10);
+    await p.click('#reset'); await p.click('#apply');
+    await p.click('#menu>summary'); await p.locator('#in>details').nth(4).locator('summary').click(); await p.click('#in a[href="#full-moon"]');
+    ok('menu', await p.locator('#full-moon').isVisible());
+    ok('overflow', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (w === 390 && l === 'en') console.log(await p.locator('meta[property^="og:"]').evaluateAll(m => m.map(x => x.getAttribute('property') + ' = ' + x.content).join('\n')));
+    console.log('done', w, l, 'pics', pics);
+    await p.close();
+  };
+  await Promise.all([[360, 'en'], [390, 'en'], [390, 'ar'], [1280, 'en'], [1280, 'ar']].map(a => run(...a)));
+  await b.close(); srv.close();
+})();
