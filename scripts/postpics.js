@@ -24,7 +24,7 @@ const shrink=async()=>{const root=document.querySelector('x-dc>div'),bar=[...roo
 const items=JSON.parse(fs.readFileSync(S+'/ar/items.json')).filter((x,i)=>i%3==part);
 (async()=>{const b=await chromium.launch();const one=async([out,src,title,tag,desc,...notes])=>{
 let s=fs.readFileSync(`${A}/project/${src}.dc.html`,'utf8').replace('<script src="./support.js"></script>','').replace(/\/_blob\/(\w+)/g,(m,i)=>'data:image/jpeg;base64,'+fs.readFileSync(`${A}/${i}.zip`).toString('base64')).replace(lang=='en'?/$^/:/family=Marcellus[^"]*/,'family=Marcellus&family=El+Messiri:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-const h=`${S}/ar/r/${lang}-${out}.html`;fs.writeFileSync(h,s);
+const h=`${S}/ar/r/post-${lang}-${out}.html`;fs.writeFileSync(h,s);
 const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:1.25});await p.goto('file://'+h,{waitUntil:'networkidle'});
 await p.evaluate(strip);if(lang=='en'){console.log(out,'en',JSON.stringify(await p.evaluate(shrink)));await p.screenshot({path:`${S}/ar/post/${out}.jpg`,type:'jpeg',quality:86,clip:{x:0,y:0,width:1080,height:1350}});await p.close();return}
 const r=await p.evaluate(async({title,tag,desc,notes,out})=>{

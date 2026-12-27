@@ -44,6 +44,7 @@ const page = ([, en, ar, ten, tar, list, price, was, dark, mid], l) => {
     fs.writeFileSync(h, page(s, l)); await p.goto('file://' + h, {waitUntil: 'networkidle'}); await p.evaluate(() => document.fonts.ready);
     const bad = await p.evaluate(() => [...document.querySelectorAll('.n,h1')].filter(e => e.scrollWidth > (e.tagName === 'H1' ? 952 : e.clientWidth)).map(e => e.textContent));
     if (bad.length || !await p.evaluate(() => document.fonts.check('40px Marcellus') && [...document.images].every(i => i.naturalWidth))) console.log('BAD', s[0], l, bad);
+    await p.evaluate(async () => { await Promise.all([...document.images].map(i => i.decode())); await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
     await p.screenshot({path: `${S}/cat/img/${l === 'ar' ? 'ar/' : ''}set-${s[0]}.jpg`, type:'jpeg',quality:86,clip:{x:0,y:0,width:1080,height:1128}}); await p.close();
   };
   for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(go));

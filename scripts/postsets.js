@@ -40,10 +40,11 @@ const page = ([, en, ar, ten, tar, list, price, was, dark, mid], l) => {
   const b = await chromium.launch();
   const jobs = sets.flatMap(s => ['en', 'ar'].map(l => [s, l]));
   const go = async ([s, l]) => {
-    const p = await b.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFactor: 1.25}), h = `${S}/ar/r/set-${l}-${s[0]}.html`;
+    const p = await b.newPage({viewport: {width: 1080, height: 1350}, deviceScaleFactor: 1.25}), h = `${S}/ar/r/post-set-${l}-${s[0]}.html`;
     fs.writeFileSync(h, page(s, l)); await p.goto('file://' + h, {waitUntil: 'networkidle'}); await p.evaluate(() => document.fonts.ready);
     const bad = await p.evaluate(() => [...document.querySelectorAll('.n,h1')].filter(e => e.scrollWidth > (e.tagName === 'H1' ? 952 : e.clientWidth)).map(e => e.textContent));
     if (bad.length || !await p.evaluate(() => document.fonts.check('40px Marcellus') && [...document.images].every(i => i.naturalWidth))) console.log('BAD', s[0], l, bad);
+    await p.evaluate(async () => { await Promise.all([...document.images].map(i => i.decode())); await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
     await p.screenshot({path: `${S}/ar/post/${l === 'ar' ? 'ar/' : ''}set-${s[0]}.jpg`, type:'jpeg',quality:86,clip:{x:0,y:0,width:1080,height:1350}}); await p.close();
   };
   for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map(go));
