@@ -40,5 +40,5 @@ Tests, after running `site.py`:
 ```sh
 node scripts/sitetest.js "$PWD/site/ibraqbynourhan"
 for t in settest formtest scenttest; do node scripts/$t.js "$PWD/cat" "$PWD/ar" cat; done
-for t in cleantest acc toptest floattest uptest bandcheck headtest; do node scripts/$t.js "$PWD"; done
+for t in cleantest acc toptest floattest uptest bandcheck headtest cattest; do node scripts/$t.js "$PWD"; done
 ```

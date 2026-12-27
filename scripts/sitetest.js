@@ -30,7 +30,7 @@ const root = process.argv[2];
     ok('remembered', (await txt()).includes('* $73') && await p.getAttribute('html', 'lang') === l);
     await p.click('#filter>summary'); await p.click('#filt [data-v="50"]'); ok('size', await p.locator('.card').count() === 10);
     await p.click('#reset'); await p.click('#apply');
-    await p.click('#menu>summary'); await p.locator('#in>details').nth(4).locator('summary').click(); await p.click('#in a[href="#full-moon"]');
+    await p.click('#menu>summary'); await p.locator('#in>details:has([href="#full-moon"])>summary').click(); await p.click('#in a[href="#full-moon"]');
     ok('menu', await p.locator('#full-moon').isVisible());
     ok('overflow', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if (w === 390 && l === 'en') console.log(await p.locator('meta[property^="og:"]').evaluateAll(m => m.map(x => x.getAttribute('property') + ' = ' + x.content).join('\n')));

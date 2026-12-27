@@ -43,7 +43,7 @@ const [, , root, shots, tag] = process.argv;
     await p.click('#none button'); ok('reset', await cards() === 3 && !(await p.innerText('#filterword')).includes('('));
     await p.click('#cats [data-c=all]');
     await chip('scent', 'oud'); await p.click('#menu>summary'); ok('menu closes filter', !await p.isVisible('#filt'));
-    await p.locator('#in>details').nth(4).locator('summary').click(); await p.click('#in a[href="#full-moon"]'); ok('menu jump', await p.isVisible('#full-moon'));
+    await p.locator('#in>details:has([href="#full-moon"])>summary').click(); await p.click('#in a[href="#full-moon"]'); ok('menu jump', await p.isVisible('#full-moon'));
     await chip('size', '150'); await p.keyboard.press('Escape'); ok('escape', !await p.isVisible('#filt'));
     await p.click(`#lang [data-l=${l === 'en' ? 'ar' : 'en'}]`); ok('kept across language', await cards() === 4);
     ok('overflow', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
