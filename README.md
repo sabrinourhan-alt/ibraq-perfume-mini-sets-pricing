@@ -32,6 +32,7 @@ for i in 0 1 2; do node scripts/pics.js "$PWD" "$PWD/posters" $i en; done      #
 node scripts/setpics.js "$PWD" "$PWD/posters"                            # catalogue pictures of the sets
 for i in 0 1 2; do node scripts/postpics.js "$PWD" "$PWD/posters" $i en; done  # posting pictures (en or ar)
 node scripts/postsets.js "$PWD" "$PWD/posters"                           # posting pictures of the sets
+node scripts/sharepic.js "$PWD"                                      # picture shown when the link is shared
 python3 scripts/packpost.py                                  # zips of the posting pictures
 ```
 
