@@ -7,7 +7,7 @@ for x in json.load(open('ar/items.json')):
         shutil.copy(f'cat/{d}{x[0]}.jpg',o+d)
 import glob
 for f in glob.glob('cat/img/set-*.jpg')+glob.glob('cat/img/ar/set-*.jpg'): shutil.copy(f,o+f[4:])
-for f in ('lineup.jpg','share.jpg'):
+for f in ('hero.jpg','share.jpg'):
     shutil.copy('cat/img/'+f,o+'img/')
 s=open('cat/index.html').read()
 def sub(a,b):

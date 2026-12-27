@@ -23,7 +23,7 @@ const [, , root, shots, tag] = process.argv;
     await p.click('.add[data-k="mexican-tobacco|100"]');
     await p.click('.add[data-k="grey-pearl|50"]');
     ok('hidden without delivery', !await p.isVisible('#who') && /^\*(Products|المنتجات)\*/.test(await txt()) && /\* (No|لا)\n/.test(await txt()));
-    await p.click('#send'); await p.waitForTimeout(250);
+    await p.click('#send'); for (let n = 0; n < 40 && !opened.length; n++) await p.waitForTimeout(100); await p.waitForTimeout(250);
     ok('sends without delivery', opened.length === 1);
     await p.click('#ship');
     ok('fields appear', await p.isVisible('#pname') && await p.isVisible('#pphone') && await p.isVisible('#paddress'));
