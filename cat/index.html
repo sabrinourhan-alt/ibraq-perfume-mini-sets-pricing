@@ -6,7 +6,7 @@
 <title>IBRAQ By Nourhan</title>
 <link rel="artifact-thumbnail" href="img/share.jpg">
 <meta name="claude:search" content="Perfume catalogue for IBRAQ By Nourhan with forty-two numbered product cards showing bottles, notes, sizes and prices, plus discounted sets of three. Shoppers pick a category from the menu, filter by scent, for him or her, and size, sort by price, add several perfumes to one order with a running total and optional delivery to their address, then tap Order now to send it on WhatsApp. A switch changes the whole catalogue, pictures included, between English and Arabic. White page with a deep plum header and a slogan beside a golden bottle. Also a shop, price list, lookbook or product catalog.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500&family=Aref+Ruqaa&family=Figtree:wght@400;500;600;700&family=El+Messiri:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Pinyon+Script&family=Gulzar&family=Figtree:wght@400;500;600;700&family=El+Messiri:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--plum:#2a2140;--gold:#e8bd6d;--green:#25d366;--ink:#2a2140;--soft:#5a5070}
 *{box-sizing:border-box;min-width:0}
@@ -40,11 +40,13 @@ html[lang=ar] body,html[lang=ar] nav :is(button,summary,select){font-family:'IBM
 html[lang=ar] :is(section h2,#in summary){font-family:'El Messiri',Marcellus,serif;line-height:1.3}
 header p{margin:8px auto 0;max-width:36em;color:#cfc5e2;font-size:14px;text-wrap:balance}
 #hero{background:#f8f2e8;overflow:hidden}
-#hero .w{display:flex;align-items:center;justify-content:center;gap:clamp(10px,6vw,110px);padding-block:18px}
-#slogan{margin:0;color:var(--plum);white-space:nowrap;font:italic 500 clamp(33px,9.6vw,78px)/1.08 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+#hero .w{display:flex;align-items:center;justify-content:center;gap:clamp(20px,6vw,80px);padding-block:10px}
+#slogan{margin:0;color:var(--plum);white-space:nowrap;font:400 clamp(32px,10vw,60px)/1.05 'Pinyon Script',cursive}
 #slogan span{display:block}
-html[lang=ar] #slogan{font:400 clamp(40px,12vw,92px)/1.35 'Aref Ruqaa','El Messiri',serif;letter-spacing:0}
-.line{display:block;flex:none;width:auto;height:clamp(172px,30vw,340px);mix-blend-mode:multiply}
+html[lang=ar] #slogan{font:400 clamp(32px,9.8vw,54px)/1.7 Gulzar,'El Messiri',serif;word-spacing:.18em;position:relative;top:.24em}
+html[lang=ar] #slogan span{display:inline}
+@media(min-width:720px){#slogan span{display:inline}}
+.line{display:block;flex:none;width:auto;height:clamp(100px,14vw,160px);mix-blend-mode:multiply}
 nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #e4dfec}
 nav .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 28px;padding-block:6px}
 nav button,nav summary,nav select{min-height:44px;border:1px solid #cfc7dd;border-radius:10px;background:#fff;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
