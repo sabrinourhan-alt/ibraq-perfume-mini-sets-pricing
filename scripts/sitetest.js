@@ -19,7 +19,7 @@ const root = process.argv[2];
     await p.goto(base);
     await p.click(`#lang [data-l=${l}]`);
     const pics = await p.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map(i => i.decode())); return document.images.length; });
-    ok('pics', pics === 46);
+    ok('pics', pics === 49);
     await p.click('.add[data-k="mexican-tobacco|100"]');
     await p.click('.add[data-k="grey-pearl|50"]');
     ok('no delivery', (await txt()).endsWith('$69'));

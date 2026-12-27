@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>IBRAQ By Nourhan</title>
 <link rel="artifact-thumbnail" href="img/share.jpg">
-<meta name="claude:search" content="Perfume catalogue for IBRAQ By Nourhan with thirty-nine numbered product cards showing bottles, notes, sizes and prices, plus discounted sets of three. Shoppers pick a category from the menu, filter by scent, for him or her, and size, sort by price, add several perfumes to one order with a running total and optional delivery to their address, then tap Order now to send it on WhatsApp. A switch changes the whole catalogue, pictures included, between English and Arabic. White page with a deep plum header and a lineup of colourful bottles. Also a shop, price list, lookbook or product catalog.">
+<meta name="claude:search" content="Perfume catalogue for IBRAQ By Nourhan with forty-two numbered product cards showing bottles, notes, sizes and prices, plus discounted sets of three. Shoppers pick a category from the menu, filter by scent, for him or her, and size, sort by price, add several perfumes to one order with a running total and optional delivery to their address, then tap Order now to send it on WhatsApp. A switch changes the whole catalogue, pictures included, between English and Arabic. White page with a deep plum header and a lineup of colourful bottles. Also a shop, price list, lookbook or product catalog.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=El+Messiri:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--plum:#2a2140;--gold:#e8bd6d;--green:#25d366;--ink:#2a2140;--soft:#5a5070}
@@ -247,8 +247,11 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
   // Items are numbered from the top in this order.
   const phone = '9613001964';
   const groups = [
-    ['new', 'New arrival', [
-      ['elixir-de-bronze', 'Élixir de Bronze', ['Box set, 3 bottles', 75]]]],
+    ['new', 'New arrivals', [
+      ['elixir-de-bronze', 'Élixir de Bronze', ['Box set, 3 bottles', 75]],
+      ['pomegranate-musk', 'Pomegranate Musk', ['75 mL', 36]],
+      ['powder-musk', 'Powder Musk', ['75 mL', 36]],
+      ['blueberry-musk', 'Blueberry Musk', ['75 mL', 36]]]],
     ['tobacco', 'Tobacco', [
       ['vintage-tobacco-100', 'Vintage Tobacco', ['100 mL', 45]],
       ['mexican-tobacco', 'Mexican Tobacco', ['100 mL', 45]],
@@ -297,6 +300,9 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
   // Arabic: names and wording follow the official IBRAQ store (saudi.ibraqperfumes.com/ar). A new item needs a line here and a picture in img/ar/.
   const namesAr = {
     'elixir-de-bronze': 'إليكسير دو برونز',
+    'pomegranate-musk': 'مسك عبق الرمان',
+    'powder-musk': 'مسك باودر',
+    'blueberry-musk': 'مسك التوت الأزرق',
     'vintage-tobacco-100': 'فينتج توباكو',
     'mexican-tobacco': 'التوباكو المكسيكي',
     'dominican-tobacco': 'التوباكو الدومينيكي',
@@ -339,6 +345,9 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
   // Scent labels come from each perfume's notes. him / her / both are our own suggestions: change any of them here.
   const labels = {
     'elixir-de-bronze': ['sweet floral', 'both'],
+    'pomegranate-musk': ['sweet musk fresh', 'her'],
+    'powder-musk': ['musk floral sweet', 'her'],
+    'blueberry-musk': ['musk sweet fresh', 'both'],
     'vintage-tobacco-100': ['sweet woody oud', 'him'],
     'vintage-tobacco-10': ['sweet woody oud', 'him'],
     'mexican-tobacco': ['sweet woody', 'him'],
@@ -389,9 +398,9 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
     {id: 'any-tobacco', en: 'Any 3 Tobacco, 20 mL', ar: 'أي 3 من التوباكو، 20 مل', price: 42, any: ['tobacco', '20']}
   ];
   // The colour of each price band, and the original price where there is one.
-  const bands = {"elixir-de-bronze": "#5a2818", "vintage-tobacco-100": "#3b1c0b", "mexican-tobacco": "#3d0f14", "dominican-tobacco": "#2b2016", "jamaican-tobacco-20": "#5e1f08", "cuban-tobacco-20": "#411708", "greek-tobacco-20": "#12475a", "spanish-tobacco-20": "#0c3547", "arabian-tobacco-20": "#43321f", "french-tobacco-20": "#3a4148", "brazilian-tobacco-20": "#073f6b", "vintage-tobacco-10": "#5b2c0c", "black-diamond-incense": "#12251d", "emerald-soul-150": "#0f3a2a", "emerald-soul": "#0f3a2a", "nude-coral": "#55220a", "nude-coral-oil": "#6e2115", "grey-pearl": "#2a2422", "white-regent": "#151b28", "black-carbon": "#121212", "purple-heart": "#4a1029", "pink-diamond-sakura": "#6b2338", "blue-diamond-aqua": "#143f52", "sapphire-leather": "#0c2348", "balas-rose": "#5a0d18", "amethyst-khozam": "#371046", "full-moon": "#0b2a6b", "half-moon": "#101f4d", "crescent-moon": "#0d3c8c", "irth-thara": "#3a2024", "irth-amaq": "#7d0f22", "irth-toq": "#7e3440", "special-musk": "#2a2140", "musk-al-qamar-perfume": "#12413f", "musk-al-qamar-oil": "#12413f", "musk-al-shams-perfume": "#8a3405", "musk-al-shams-oil": "#8a3405", "musk-al-lail-perfume": "#3a2b27", "musk-al-lail-oil": "#3a2b27"};
+  const bands = {"elixir-de-bronze": "#5a2818", "pomegranate-musk": "#5a0d1c", "powder-musk": "#0f4744", "blueberry-musk": "#0c3558", "vintage-tobacco-100": "#3b1c0b", "mexican-tobacco": "#3d0f14", "dominican-tobacco": "#2b2016", "jamaican-tobacco-20": "#5e1f08", "cuban-tobacco-20": "#411708", "greek-tobacco-20": "#12475a", "spanish-tobacco-20": "#0c3547", "arabian-tobacco-20": "#43321f", "french-tobacco-20": "#3a4148", "brazilian-tobacco-20": "#073f6b", "vintage-tobacco-10": "#5b2c0c", "black-diamond-incense": "#12251d", "emerald-soul-150": "#0f3a2a", "emerald-soul": "#0f3a2a", "nude-coral": "#55220a", "nude-coral-oil": "#6e2115", "grey-pearl": "#2a2422", "white-regent": "#151b28", "black-carbon": "#121212", "purple-heart": "#4a1029", "pink-diamond-sakura": "#6b2338", "blue-diamond-aqua": "#143f52", "sapphire-leather": "#0c2348", "balas-rose": "#5a0d18", "amethyst-khozam": "#371046", "full-moon": "#0b2a6b", "half-moon": "#101f4d", "crescent-moon": "#0d3c8c", "irth-thara": "#3a2024", "irth-amaq": "#7d0f22", "irth-toq": "#7e3440", "special-musk": "#2a2140", "musk-al-qamar-perfume": "#12413f", "musk-al-qamar-oil": "#12413f", "musk-al-shams-perfume": "#8a3405", "musk-al-shams-oil": "#8a3405", "musk-al-lail-perfume": "#3a2b27", "musk-al-lail-oil": "#3a2b27"};
   const setBands = {"her": "#4a1029", "him": "#3d2415", "musk": "#33324a", "tobacco3": "#5b2c0c", "diamond3": "#2a2140", "any-tobacco": "#5b2c0c"};
-  const originals = {"vintage-tobacco-100": 74, "mexican-tobacco": 79, "dominican-tobacco": 79, "black-diamond-incense": 85, "sapphire-leather": 85, "special-musk": 61};
+  const originals = {"pomegranate-musk": 61, "powder-musk": 61, "blueberry-musk": 61, "vintage-tobacco-100": 74, "mexican-tobacco": 79, "dominican-tobacco": 79, "black-diamond-incense": 85, "sapphire-leather": 85, "special-musk": 61};
   const scents = ['sweet', 'woody', 'floral', 'fresh', 'oud', 'musk'], whos = ['him', 'her', 'both'];
   const sizesAr = {'Box set, 3 bottles': '3 عطور', 'Mini perfume, 10 mL': 'حجم صغير، 10 مل', 'Mini perfume oil': 'زيت عطري، حجم صغير', 'Perfume oil, 15 mL': 'زيت عطري، 15 مل'};
   const groupsAr = {new: 'جديدنا', tobacco: 'التوباكو', diamond: 'الدايموند', gemstone: 'الأحجار الكريمة', moon: 'مون', irth: 'إرث', musk: 'المسك'};

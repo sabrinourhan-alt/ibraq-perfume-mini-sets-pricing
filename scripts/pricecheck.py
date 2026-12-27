@@ -6,4 +6,4 @@ for x in json.load(open('ar/items.json')):
     d=open(f'{A}/project/{x[1]}.dc.html').read(); d=re.sub(r'<[^>]+>','|',html.unescape(d[d.index('bottom: 0; height'):d.index('</x-dc>')]))
     pic=[int(v) for v in re.findall(r'\|\$(\d+)\|',d)]; ps=re.findall(r'(\d+ mL)',d)
     if pic[:len(page)]!=page or (ps and ps!=sizes): bad+=1; print('DIFF',x[0],page,pic,sizes,ps)
-print('39 checked, differences:',bad)
+print(len(json.load(open('ar/items.json'))),'checked, differences:',bad)
