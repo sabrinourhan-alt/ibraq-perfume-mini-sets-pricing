@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>IBRAQ By Nourhan</title>
 <link rel="artifact-thumbnail" href="img/share.jpg">
-<meta name="claude:search" content="Perfume catalogue for IBRAQ By Nourhan with forty numbered product cards showing bottles, notes, sizes and prices, plus discounted sets of three. Shoppers pick a category from the menu, filter by scent, for him or her, and size, sort by price, add several perfumes to one order with a running total and optional delivery to their address, then tap Order now to send it on WhatsApp. A switch changes the whole catalogue, pictures included, between English and Arabic. White page with a deep plum header and a slogan beside a golden bottle. Also a shop, price list, lookbook or product catalog.">
+<meta name="claude:search" content="Perfume catalogue for IBRAQ By Nourhan with fifty-six numbered perfumes and body mists showing bottles, notes, sizes and prices, plus discounted sets of three. Shoppers pick a category from the menu, filter by scent, for him or her, and size, sort by price, add several perfumes to one order with a running total and optional delivery to their address, then tap Order now to send it on WhatsApp. A switch changes the whole catalogue, pictures included, between English and Arabic. White page with a deep plum header and a slogan beside a golden bottle. Also a shop, price list or product catalog.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Pinyon+Script&family=Gulzar&family=Figtree:wght@400;500;600;700&family=El+Messiri:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--plum:#2a2140;--gold:#e8bd6d;--green:#25d366;--ink:#2a2140;--soft:#5a5070}
@@ -261,10 +261,26 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
       ['powder-musk', 'Powder Musk', ['75 mL', 36]],
       ['blueberry-musk', 'Blueberry Musk', ['75 mL', 36]],
       ['special-musk', 'Special Musk', ['75 mL', 32]],
+      ['musk-al-fajr', 'Musk Al-Fajr', ['75 mL', 32]],
       ['pomegranate-musk-minis', 'Pomegranate Musk', ['Mini set, 10 mL + 6 mL oil', 14]],
       ['musk-al-qamar', 'Musk Al-Qamar', ['Mini set, 10 mL + 6 mL oil', 14]],
       ['musk-al-shams', 'Musk Al-Shams', ['Mini set, 10 mL + 6 mL oil', 14]],
-      ['musk-al-lail', 'Musk Al-Lail', ['Mini set, 10 mL + 6 mL oil', 14]]]],
+      ['musk-al-lail', 'Musk Al-Lail', ['Mini set, 10 mL + 6 mL oil', 14]],
+      ['special-musk-20', 'Special Musk', ['20 mL', 16]],
+      ['powder-musk-20', 'Powder Musk', ['20 mL', 16]],
+      ['pomegranate-musk-20', 'Pomegranate Musk', ['20 mL', 16]],
+      ['blueberry-musk-20', 'Blueberry Musk', ['20 mL', 16]],
+      ['raspberry-musk-20', 'Raspberry Musk', ['20 mL', 16]],
+      ['sugar-musk-20', 'Sugar Musk', ['20 mL', 16]],
+      ['candy-musk-20', 'Candy Musk', ['20 mL', 16]],
+      ['cardamom-musk-20', 'Cardamom Musk', ['20 mL', 16]],
+      ['musk-al-fajr-20', 'Musk Al-Fajr', ['20 mL', 16]],
+      ['musk-al-shams-20', 'Musk Al-Shams', ['20 mL', 16]],
+      ['musk-al-qamar-20', 'Musk Al-Qamar', ['20 mL', 16]],
+      ['musk-al-lail-20', 'Musk Al-Lail', ['20 mL', 16]],
+      ['powder-musk-mist', 'Powder Musk Body Mist', ['100 mL', 24]],
+      ['pomegranate-musk-mist', 'Pomegranate Musk Body Mist', ['100 mL', 24]],
+      ['special-musk-mist', 'Special Musk Body Mist', ['100 mL', 24]]]],
     ['tobacco', 'Tobacco', [
       ['vintage-tobacco-100', 'Vintage Tobacco', ['100 mL', 45]],
       ['mexican-tobacco', 'Mexican Tobacco', ['100 mL', 45]],
@@ -344,6 +360,22 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
     'musk-al-qamar': 'مسك القمر',
     'musk-al-shams': 'مسك الشمس',
     'musk-al-lail': 'مسك الليل',
+    'musk-al-fajr': 'مسك الفجر',
+    'special-musk-20': 'مسك إبراق الخاص',
+    'powder-musk-20': 'مسك باودر',
+    'pomegranate-musk-20': 'مسك عبق الرمان',
+    'blueberry-musk-20': 'مسك التوت الأزرق',
+    'raspberry-musk-20': 'مسك التوت الأحمر',
+    'sugar-musk-20': 'مسك السكر',
+    'candy-musk-20': 'مسك الكاندي',
+    'cardamom-musk-20': 'مسك الهيل',
+    'musk-al-fajr-20': 'مسك الفجر',
+    'musk-al-shams-20': 'مسك الشمس',
+    'musk-al-qamar-20': 'مسك القمر',
+    'musk-al-lail-20': 'مسك الليل',
+    'powder-musk-mist': 'بخاخ الجسم مسك باودر',
+    'pomegranate-musk-mist': 'بخاخ الجسم مسك عبق الرمان',
+    'special-musk-mist': 'بخاخ الجسم مسك إبراق الخاص',
   };
   // Scent labels come from each perfume's notes. him / her / both are our own suggestions: change any of them here.
   const labels = {
@@ -387,6 +419,22 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
     'musk-al-qamar': ['floral musk fresh', 'her'],
     'musk-al-shams': ['sweet musk', 'both'],
     'musk-al-lail': ['musk sweet', 'both'],
+    'musk-al-fajr': ['musk floral fresh', 'both'],
+    'special-musk-20': ['musk floral', 'both'],
+    'powder-musk-20': ['musk floral sweet', 'her'],
+    'pomegranate-musk-20': ['sweet musk fresh', 'her'],
+    'blueberry-musk-20': ['musk sweet fresh', 'both'],
+    'raspberry-musk-20': ['sweet musk fresh', 'her'],
+    'sugar-musk-20': ['sweet musk floral', 'her'],
+    'candy-musk-20': ['sweet musk floral', 'her'],
+    'cardamom-musk-20': ['musk sweet', 'both'],
+    'musk-al-fajr-20': ['musk floral fresh', 'both'],
+    'musk-al-shams-20': ['sweet musk', 'both'],
+    'musk-al-qamar-20': ['floral musk fresh', 'her'],
+    'musk-al-lail-20': ['musk sweet', 'both'],
+    'powder-musk-mist': ['musk floral sweet', 'her'],
+    'pomegranate-musk-mist': ['sweet musk fresh', 'her'],
+    'special-musk-mist': ['musk floral', 'both'],
   };
   // Sets of 3. price = what the set costs. The usual price comes from the items above, and the saving comes off the order by itself.
   // options: each inner list is one way to fill the set. any: [category, size], pick any 3 from there.
@@ -398,9 +446,9 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
     {id: 'any-tobacco', en: 'Any 3 Tobacco, 20 mL', ar: 'أي 3 من التوباكو، 20 مل', price: 42, any: ['tobacco', '20']}
   ];
   // The colour of each price band, and the original price where there is one.
-  const bands = {"elixir-de-bronze": "#5a2818", "pomegranate-musk": "#5a0d1c", "pomegranate-musk-minis": "#5a0d1c", "powder-musk": "#0f4744", "blueberry-musk": "#0c3558", "vintage-tobacco-100": "#3b1c0b", "mexican-tobacco": "#3d0f14", "dominican-tobacco": "#2b2016", "jamaican-tobacco-20": "#5e1f08", "cuban-tobacco-20": "#411708", "greek-tobacco-20": "#12475a", "spanish-tobacco-20": "#0c3547", "arabian-tobacco-20": "#43321f", "french-tobacco-20": "#3a4148", "brazilian-tobacco-20": "#073f6b", "vintage-tobacco-10": "#5b2c0c", "black-diamond-incense": "#12251d", "emerald-soul-150": "#0f3a2a", "emerald-soul": "#0f3a2a", "nude-coral": "#55220a", "nude-coral-oil": "#6e2115", "grey-pearl": "#2a2422", "white-regent": "#151b28", "black-carbon": "#121212", "purple-heart": "#4a1029", "pink-diamond-sakura": "#6b2338", "blue-diamond-aqua": "#143f52", "sapphire-leather": "#0c2348", "balas-rose": "#5a0d18", "amethyst-khozam": "#371046", "full-moon": "#0b2a6b", "half-moon": "#101f4d", "crescent-moon": "#0d3c8c", "irth-thara": "#3a2024", "irth-amaq": "#7d0f22", "irth-toq": "#7e3440", "special-musk": "#2a2140", "musk-al-qamar": "#12413f", "musk-al-shams": "#8a3405", "musk-al-lail": "#3a2b27"};
+  const bands = {"musk-al-fajr": "#2f3a1c", "special-musk-20": "#2a2140", "powder-musk-20": "#0f4744", "pomegranate-musk-20": "#5a0d1c", "blueberry-musk-20": "#0c3558", "raspberry-musk-20": "#5c120c", "sugar-musk-20": "#5e1a30", "candy-musk-20": "#3c1a52", "cardamom-musk-20": "#3a4010", "musk-al-fajr-20": "#2f3a1c", "musk-al-shams-20": "#8a3405", "musk-al-qamar-20": "#12413f", "musk-al-lail-20": "#3a2b27", "powder-musk-mist": "#0f4744", "pomegranate-musk-mist": "#5a0d1c", "special-musk-mist": "#2a2140", "elixir-de-bronze": "#5a2818", "pomegranate-musk": "#5a0d1c", "pomegranate-musk-minis": "#5a0d1c", "powder-musk": "#0f4744", "blueberry-musk": "#0c3558", "vintage-tobacco-100": "#3b1c0b", "mexican-tobacco": "#3d0f14", "dominican-tobacco": "#2b2016", "jamaican-tobacco-20": "#5e1f08", "cuban-tobacco-20": "#411708", "greek-tobacco-20": "#12475a", "spanish-tobacco-20": "#0c3547", "arabian-tobacco-20": "#43321f", "french-tobacco-20": "#3a4148", "brazilian-tobacco-20": "#073f6b", "vintage-tobacco-10": "#5b2c0c", "black-diamond-incense": "#12251d", "emerald-soul-150": "#0f3a2a", "emerald-soul": "#0f3a2a", "nude-coral": "#55220a", "nude-coral-oil": "#6e2115", "grey-pearl": "#2a2422", "white-regent": "#151b28", "black-carbon": "#121212", "purple-heart": "#4a1029", "pink-diamond-sakura": "#6b2338", "blue-diamond-aqua": "#143f52", "sapphire-leather": "#0c2348", "balas-rose": "#5a0d18", "amethyst-khozam": "#371046", "full-moon": "#0b2a6b", "half-moon": "#101f4d", "crescent-moon": "#0d3c8c", "irth-thara": "#3a2024", "irth-amaq": "#7d0f22", "irth-toq": "#7e3440", "special-musk": "#2a2140", "musk-al-qamar": "#12413f", "musk-al-shams": "#8a3405", "musk-al-lail": "#3a2b27"};
   const setBands = {"her": "#4a1029", "him": "#3d2415", "tobacco3": "#5b2c0c", "diamond3": "#2a2140", "any-tobacco": "#5b2c0c"};
-  const originals = {"pomegranate-musk": 61, "powder-musk": 61, "blueberry-musk": 61, "vintage-tobacco-100": 74, "mexican-tobacco": 79, "dominican-tobacco": 79, "black-diamond-incense": 85, "sapphire-leather": 85, "special-musk": 61};
+  const originals = {"pomegranate-musk": 61, "powder-musk": 61, "blueberry-musk": 61, "vintage-tobacco-100": 74, "mexican-tobacco": 79, "dominican-tobacco": 79, "black-diamond-incense": 85, "sapphire-leather": 85, "special-musk": 61, "musk-al-fajr": 61};
   const scents = ['sweet', 'woody', 'floral', 'fresh', 'oud', 'musk'], whos = ['him', 'her', 'both'];
   const sizesAr = {'Mini set, 10 mL + 6 mL oil': 'عطر 10 مل وزيت 6 مل', 'Box set, 3 bottles': '3 عطور', 'Mini perfume, 10 mL': 'حجم صغير، 10 مل', 'Mini perfume oil': 'زيت عطري، حجم صغير', 'Perfume oil, 15 mL': 'زيت عطري، 15 مل'};
   const groupsAr = {new: 'جديدنا', tobacco: 'التوباكو', diamond: 'الدايموند', gemstone: 'الأحجار الكريمة', moon: 'مون', irth: 'إرث', musk: 'المسك'};

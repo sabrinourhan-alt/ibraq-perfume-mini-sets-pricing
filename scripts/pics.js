@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),fs=require('fs');const [,,S,A,part,lang='
   if(bar.children.length==1){const k=bar.firstElementChild;k.style.width='100%';
    if(k.children.length==2){k.style.justifyContent='space-between';k.lastElementChild.style.alignItems='flex-end'}
    else if(k.children.length==3){k.style.justifyContent='space-evenly'}else throw 'kids '+k.children.length}};
-const shrink=async()=>{const root=document.querySelector('x-dc>div'),bar=[...root.children].find(e=>e.style.bottom=='0px'),img=root.querySelector('img'),kids=[...root.children],col=kids.find(e=>e!=bar&&(/Top notes|مقدمة العطر/).test(e.textContent)),head=kids.find(e=>e.querySelector('h1')),ar=document.querySelector('x-dc>div').dir=='rtl',F=ar?"Marcellus,'El Messiri'":'Marcellus,serif';
+const shrink=async()=>{const root=document.querySelector('x-dc>div'),bar=[...root.children].find(e=>e.style.bottom=='0px'),img=root.querySelector('img'),kids=[...root.children],col=kids.find(e=>e!=bar&&(/Top notes|Scent notes|مقدمة العطر|المكونات العطرية/).test(e.textContent)),head=kids.find(e=>e.querySelector('h1')),ar=document.querySelector('x-dc>div').dir=='rtl',F=ar?"Marcellus,'El Messiri'":'Marcellus,serif';
  const L=[...bar.querySelectorAll('div,span')].filter(e=>!e.querySelector('div,span[dir=none]')&&e.tagName=='DIV'&&e.innerText.trim()),t=L.map(e=>e.innerHTML.trim()),x=L.map(e=>e.innerText.trim()),n=v=>/^\$\d+$/.test(v);
  const num=(v,z,c='')=>`<span dir="ltr" style="font:${z}px/1 Marcellus;letter-spacing:-.03em;${c}">${v}</span>`;let h,j='space-between',kind;
  if(n(x[1])){kind='two';j='space-evenly';const one=(z,v)=>`<div style="display:flex;align-items:baseline;gap:18px"><span style="font-size:37px;font-weight:500">${z}</span>${num(v,88)}</div>`;if(x.length!=4||!n(x[3]))throw 'two '+x;h=one(t[0],t[1])+'<div style="width:2px;height:80px;background:currentColor;opacity:.35"></div>'+one(t[2],t[3])}
@@ -21,7 +21,7 @@ const shrink=async()=>{const root=document.querySelector('x-dc>div'),bar=[...roo
  if(cap)cap.style.top=y+(v-u)*k+12+'px';col.style.zIndex=1;
  const from=head.offsetTop+head.offsetHeight+20;col.style.top=Math.max(from,from+(1172-from-col.offsetHeight)/2)+'px';
  await Promise.all([document.fonts.load('98px Marcellus'),document.fonts.ready]);if(!document.fonts.check('98px Marcellus'))throw 'font';const B=col.getBoundingClientRect(),q=[...bar.children].map(e=>e.getBoundingClientRect()),bad=[];if(B.bottom>1180)bad.push('text low '+B.bottom);if(q.some(z=>z.left<50||z.right>1030||z.top<1190))bad.push('bar edge');if(m+half>col.offsetLeft-10)bad.push('touch');return {kind,k:+k.toFixed(2),bad}};
-const items=JSON.parse(fs.readFileSync(S+'/ar/items.json')).filter((x,i)=>i%3==part);
+const items=JSON.parse(fs.readFileSync(S+'/ar/items.json')).filter(x=>!process.env.ONLY||RegExp(process.env.ONLY).test(x[0])).filter((x,i)=>i%3==part);
 (async()=>{const b=await chromium.launch();const one=async([out,src,title,tag,desc,...notes])=>{
 let s=fs.readFileSync(`${A}/project/${src}.dc.html`,'utf8').replace('<script src="./support.js"></script>','').replace(/\/_blob\/(\w+)/g,(m,i)=>'data:image/jpeg;base64,'+fs.readFileSync(`${A}/${i}.zip`).toString('base64')).replace(lang=='en'?/$^/:/family=Marcellus[^"]*/,'family=Marcellus&family=El+Messiri:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 const h=`${S}/ar/r/${lang}-${out}.html`;fs.writeFileSync(h,s);
@@ -31,9 +31,9 @@ const r=await p.evaluate(async({title,tag,desc,notes,out})=>{
  const D="'El Messiri'",B="'IBM Plex Sans Arabic'";const root=document.querySelector('x-dc>div');root.style.fontFamily=B;
  const ds=[...root.querySelectorAll('*')].filter(e=>!e.children.length||[...e.children].every(c=>c.tagName=='BR'));
  const disp=e=>/Marcellus/.test(e.style.fontFamily);const left=[];let ni=0;
- const M={'Original price':'السعر الأصلي','Original value':'السعر الأصلي','Bottle size':'حجم العطر','Message us to order':'راسلنا للطلب','Mini perfume':'حجم صغير','Mini bottle':'حجم صغير','Box set':'محتويات العلبة','3 bottles':'3 عطور','Mini set':'طقم صغير','10 mL + 6 mL':'10 مل و6 مل','10 mL perfume and 6 mL perfume oil':'عطر 10 مل وزيت عطري 6 مل','Perfume oil':'زيت عطري','New arrival':'جديدنا','IBRAQ Perfumes':'إبراق','Top notes':'مقدمة العطر','Heart notes':'قلب العطر','Base notes':'قاعدة العطر'};
+ const M={'Original price':'السعر الأصلي','Original value':'السعر الأصلي','Bottle size':'حجم العطر','Message us to order':'راسلنا للطلب','Mini perfume':'حجم صغير','Mini bottle':'حجم صغير','Box set':'محتويات العلبة','3 bottles':'3 عطور','Mini set':'طقم صغير','10 mL + 6 mL':'10 مل و6 مل','10 mL perfume and 6 mL perfume oil':'عطر 10 مل وزيت عطري 6 مل','Perfume oil':'زيت عطري','New arrival':'جديدنا','IBRAQ Perfumes':'إبراق','Scent notes':'المكونات العطرية','Top notes':'مقدمة العطر','Heart notes':'قلب العطر','Base notes':'قاعدة العطر'};
  const bar=[...root.children].find(e=>e.style.bottom=='0px'),h1=root.querySelector('h1');
- const col=[...root.children].find(e=>e!=bar&&/Top notes/.test(e.textContent));
+ const col=[...root.children].find(e=>e!=bar&&/Top notes|Scent notes/.test(e.textContent));
  for(const e of ds){ if(e.tagName=='IMG'||e.tagName=='BR')continue;const t=e.innerText.replace(/\s+/g,' ').trim();if(!t)continue;
   if(e==h1){e.textContent=title;}
   else if(M[t]&&!(e.tagName=='SPAN'&&e==e.parentNode.lastElementChild))e.textContent=M[t];

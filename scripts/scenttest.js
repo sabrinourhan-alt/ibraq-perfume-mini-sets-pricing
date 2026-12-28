@@ -18,7 +18,7 @@ const [, , root, shots, tag] = process.argv;
     const open = async () => { if (!await p.evaluate(() => document.querySelector('#filter').open)) await p.click('#filter>summary'); };
     const chip = async (f, v) => { await open(); await p.click(`#filt [data-f="${f}"][data-v="${v}"]`); };
     await p.goto(base + '#' + l);
-    ok('tags on every card', await p.locator('.tags').count() === 45 && await p.locator('.tags .who').count() === 40);
+    ok('tags on every card', await p.locator('.tags').count() === 61 && await p.locator(".tags .who").count() === 56);
     ok('no undefined', !/undefined/.test(await p.innerText('body')));
     await open(); await p.waitForTimeout(150);
     await p.screenshot({path: `${shots}/s${tag}${w}${l}1.png`});
@@ -28,7 +28,7 @@ const [, , root, shots, tag] = process.argv;
       ok(`${f} ${v} count`, n === said && n > 0); out.push(v + ' ' + n);
       if (f === 'scent') { const word = (await p.innerText(`#filt [data-v="${v}"]`)).split(' (')[0].trim(); ok('tag shown ' + v, (await p.locator('.card .tags').allInnerTexts()).every(t => t.split(/\n/).includes(word))); }
       if (v === 'him') ok('two sections', await p.locator('section h2').count() === 2);
-      await chip(f, v); ok('off again', await cards() === 40);
+      await chip(f, v); ok('off again', await cards() === 56);
     }
     if (w === 390) console.log(l, out.join(', '));
     await chip('scent', 'floral'); await chip('forWho', 'her'); await chip('size', '10');

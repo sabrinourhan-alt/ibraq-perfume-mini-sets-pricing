@@ -1,6 +1,6 @@
 # ibraq-perfume-mini-sets-pricing
 
-The IBRAQ By Nourhan catalogue, in English and Arabic: 40 perfumes, 5 sets of 3, and ordering on WhatsApp.
+The IBRAQ By Nourhan catalogue, in English and Arabic: 56 items (perfumes and body mists), 5 sets of 3, and ordering on WhatsApp.
 
 ## What is here
 
@@ -20,7 +20,7 @@ Prices are in two places, and both must match:
 1. `cat/index.html`: the price on the page and in the order.
 2. `posters/project/<Name>.dc.html`: the price on the posting picture. Set prices are in `scripts/postsets.js`.
 
-`python3 scripts/pricecheck.py posters` compares the 40 perfumes in both places. It does not check the sets.
+`python3 scripts/pricecheck.py posters` compares the 56 items in both places. It does not check the sets.
 
 ## Commands
 
