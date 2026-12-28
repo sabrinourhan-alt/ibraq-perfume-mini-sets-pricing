@@ -31,7 +31,7 @@ const r=await p.evaluate(async({title,tag,desc,notes,out})=>{
  const D="'El Messiri'",B="'IBM Plex Sans Arabic'";const root=document.querySelector('x-dc>div');root.style.fontFamily=B;
  const ds=[...root.querySelectorAll('*')].filter(e=>!e.children.length||[...e.children].every(c=>c.tagName=='BR'));
  const disp=e=>/Marcellus/.test(e.style.fontFamily);const left=[];let ni=0;
- const M={'Original price':'السعر الأصلي','Original value':'السعر الأصلي','Bottle size':'حجم العطر','Message us to order':'راسلنا للطلب','Mini perfume':'حجم صغير','Mini bottle':'حجم صغير','Box set':'محتويات العلبة','3 bottles':'3 عطور','Mini set':'طقم صغير','2 bottles':'عطر وزيت','Mini perfume and mini perfume oil':'عطر وزيت عطري، حجم صغير','Perfume oil':'زيت عطري','New arrival':'جديدنا','IBRAQ Perfumes':'إبراق','Top notes':'مقدمة العطر','Heart notes':'قلب العطر','Base notes':'قاعدة العطر'};
+ const M={'Original price':'السعر الأصلي','Original value':'السعر الأصلي','Bottle size':'حجم العطر','Message us to order':'راسلنا للطلب','Mini perfume':'حجم صغير','Mini bottle':'حجم صغير','Box set':'محتويات العلبة','3 bottles':'3 عطور','Mini set':'طقم صغير','10 mL + 6 mL':'10 مل و6 مل','10 mL perfume and 6 mL perfume oil':'عطر 10 مل وزيت عطري 6 مل','Perfume oil':'زيت عطري','New arrival':'جديدنا','IBRAQ Perfumes':'إبراق','Top notes':'مقدمة العطر','Heart notes':'قلب العطر','Base notes':'قاعدة العطر'};
  const bar=[...root.children].find(e=>e.style.bottom=='0px'),h1=root.querySelector('h1');
  const col=[...root.children].find(e=>e!=bar&&/Top notes/.test(e.textContent));
  for(const e of ds){ if(e.tagName=='IMG'||e.tagName=='BR')continue;const t=e.innerText.replace(/\s+/g,' ').trim();if(!t)continue;

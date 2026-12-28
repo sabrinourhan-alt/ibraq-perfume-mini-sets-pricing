@@ -261,7 +261,7 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
       ['powder-musk', 'Powder Musk', ['75 mL', 36]],
       ['blueberry-musk', 'Blueberry Musk', ['75 mL', 36]],
       ['special-musk', 'Special Musk', ['75 mL', 32]],
-      ['pomegranate-musk-minis', 'Pomegranate Musk', ['Mini set, perfume and oil', 14]],
+      ['pomegranate-musk-minis', 'Pomegranate Musk', ['Mini set, 10 mL + 6 mL oil', 14]],
       ['musk-al-qamar-perfume', 'Musk Al-Qamar', ['Mini perfume, 10 mL', 9]],
       ['musk-al-qamar-oil', 'Musk Al-Qamar', ['Mini perfume oil', 9]],
       ['musk-al-shams-perfume', 'Musk Al-Shams', ['Mini perfume, 10 mL', 9]],
@@ -412,7 +412,7 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
   const setBands = {"her": "#4a1029", "him": "#3d2415", "musk": "#33324a", "tobacco3": "#5b2c0c", "diamond3": "#2a2140", "any-tobacco": "#5b2c0c"};
   const originals = {"pomegranate-musk": 61, "powder-musk": 61, "blueberry-musk": 61, "vintage-tobacco-100": 74, "mexican-tobacco": 79, "dominican-tobacco": 79, "black-diamond-incense": 85, "sapphire-leather": 85, "special-musk": 61};
   const scents = ['sweet', 'woody', 'floral', 'fresh', 'oud', 'musk'], whos = ['him', 'her', 'both'];
-  const sizesAr = {'Mini set, perfume and oil': 'طقم صغير، عطر وزيت', 'Box set, 3 bottles': '3 عطور', 'Mini perfume, 10 mL': 'حجم صغير، 10 مل', 'Mini perfume oil': 'زيت عطري، حجم صغير', 'Perfume oil, 15 mL': 'زيت عطري، 15 مل'};
+  const sizesAr = {'Mini set, 10 mL + 6 mL oil': 'عطر 10 مل وزيت 6 مل', 'Box set, 3 bottles': '3 عطور', 'Mini perfume, 10 mL': 'حجم صغير، 10 مل', 'Mini perfume oil': 'زيت عطري، حجم صغير', 'Perfume oil, 15 mL': 'زيت عطري، 15 مل'};
   const groupsAr = {new: 'جديدنا', tobacco: 'التوباكو', diamond: 'الدايموند', gemstone: 'الأحجار الكريمة', moon: 'مون', irth: 'إرث', musk: 'المسك'};
   const words = {
     en: {slogan: ['A scent that', 'lives in memory'], contact: 'Contact us', up: 'Back to top', original: 'All perfumes are original', intro: 'Tap Add, then order on WhatsApp', menu: 'Menu', add: 'Add', yours: 'Your order', products: 'Products', quantity: 'Quantity', unit: 'mL', sum: 'Total', clear: 'Clear order', ship: 'Add delivery', details: 'Delivery details', name: 'Name', phone: 'Phone number', address: 'Address', hint: 'City, street, building, floor', oops: 'Please fill in your name, phone number and address.', oopsphone: 'Please check your phone number.', fee: 'Delivery', no: 'No', more: 'Add one', less: 'Remove one', count: n => n === 1 ? '1 item' : n + ' items', seeit: 'View order', hideit: 'Hide order', order: 'Order now', item: 'Item', all: 'All', allTitle: 'All perfumes', from: 'from ', cats: 'Categories', size: 'Size', filter: 'Filter', scent: 'Scent', forWho: 'For', sweet: 'Sweet', woody: 'Woody', floral: 'Floral', fresh: 'Fresh', oud: 'Oud', musk: 'Musk', him: 'For him', her: 'For her', both: 'For both', tip: 'Our suggestions, based on the scent. Anyone can wear any of them.', reset: 'Clear filters', sets: 'Sets of 3', addset: 'Add set', perfumes: 'Add perfumes', oils: 'Add oils', pick: 'Choose your 3', instead: 'instead of', anyof: 'Mix and match', either: 'All perfumes or all oils', set: 'Set', offers: 'Offers', offer: (p, v) => `Pick any 3 for ${p} and save ${v}. The discount comes off automatically.`, saved: v => `You save ${v} with your set offer.`, nudge: (n, v) => `Add 1 more to save ${v}: ${n}`, setalt: 'the bottles in this set', show: n => n === 1 ? 'Show 1 perfume' : `Show ${n} perfumes`, duo: 'Mini set', box: 'Box set', oil: 'Mini oil', none: 'No perfumes match these filters here.', sort: 'Sort perfumes', cat: 'Sort by category', low: 'Price: low to high', high: 'Price: high to low', mini: 'Mini perfume', save: v => `Save ${v}`, pic: 'bottle and fragrance notes', wa: 'on WhatsApp', note: 'Independent reseller of IBRAQ perfumes. This is not the official IBRAQ store.', line: 'A golden IBRAQ perfume bottle in warm light', comma: ', ', or: ' or '},
@@ -454,8 +454,8 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
         <div class="band" style="background:${bands[i.file] || '#2a2140'}">${i.two ? '' : `<div class="cost"><b>${usd(i.low)}</b>${originals[i.file] ? `<s>${usd(originals[i.file])}</s>` : ''}<small>${ml(i.p[0])}${originals[i.file] ? `${w('comma')}<em>${w('save')(usd(originals[i.file] - i.low))}</em>` : ''}</small></div>`}<div class="buy${i.two ? ' two' : ''}" data-f="${i.file}">${buy(i)}</div></div>
         <div class="foot"><span class="num" aria-label="${w('item')} ${i.no}">${i.no}</span><ul class="tags">${i.scents.map(x => `<li>${w(x)}</li>`).join('')}<li class="who">${w(i.who)}</li></ul></div>
       </article>`;
-  // Sizes: millilitres where the item has them, otherwise 'oil', 'duo' (mini set of two) or 'box'.
-  const keyOf = t => (t.match(/(\d+) mL/) || [])[1] || (/^Mini set/.test(t) ? 'duo' : /oil/i.test(t) ? 'oil' : 'box');
+  // Sizes: millilitres where the item has them, otherwise 'oil' or 'box'. A mini set of two is 'duo'.
+  const keyOf = t => /^Mini set/.test(t) ? 'duo' : (t.match(/(\d+) mL/) || [])[1] || (/oil/i.test(t) ? 'oil' : 'box');
   for (const i of items) { i.sizes = {}; for (let k = 0; k < i.p.length; k += 2) i.sizes[keyOf(i.p[k])] = i.p[k + 1]; }
   const allSizes = [...new Set(items.flatMap(i => Object.keys(i.sizes)))].sort((a, b) => { const at = x => +x || {oil: 997, duo: 998, box: 999}[x]; return at(a) - at(b); });
   for (const i of items) { const [a, b] = labels[i.file] || ['', 'both']; i.scents = a ? a.split(' ') : []; i.who = b; }
