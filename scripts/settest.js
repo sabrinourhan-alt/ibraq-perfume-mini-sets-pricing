@@ -20,7 +20,7 @@ const [, , root, shots, tag] = process.argv;
     // reload with a given order and read the total
     const put = async o => { await p.evaluate(o => localStorage.setItem('ibraq-order', JSON.stringify(o)), o); await p.reload(); return total(); };
     await p.goto(base + '#' + l);
-    ok('six sets', await p.locator('.set').count() === 6 && await p.locator('.card:not(.set)').count() === 42);
+    ok('six sets', await p.locator('.set').count() === 6 && await p.locator('.card:not(.set)').count() === 43);
     ok('order', await p.evaluate(() => { const s = [...document.querySelectorAll('#list section')], d = [...document.querySelectorAll('#in>details')]; return !!s[0].querySelector('#elixir-de-bronze') && s.length === 8 && !!s[7].querySelector('.set') && !!d[7].querySelector('[href="#set-her"]') && document.querySelector('#cats').lastElementChild.dataset.c === 'sets'; }));
     ok('no undefined', !/undefined|NaN/.test(await p.innerText('body')));
     await p.click('#cats [data-c=sets]'); ok('sets tab', await p.locator('.card').count() === 6);
