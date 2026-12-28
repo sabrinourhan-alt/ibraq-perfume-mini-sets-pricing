@@ -34,7 +34,7 @@ const S = process.argv[2];
     await p.click('#see'); await p.click('#clear');
     let n = 0;
     for (const k of await p.locator('.add[data-k]').evaluateAll(a => a.map(x => x.dataset.k))) { await p.click(`.add[data-k="${k}"]`); n++; }
-    ok('all items', n === 49 && (await txt()).endsWith('*Total:* $1200') && (await txt()).split('*Offers*')[0].split('•').length === 50);
+    ok('all items', n === 46 && (await txt()).endsWith("*Total:* $1194") && (await txt()).split('*Offers*')[0].split('•').length === 47);
     console.log('done', w, l, big ? 'large text' : '');
     await p.close();
   };

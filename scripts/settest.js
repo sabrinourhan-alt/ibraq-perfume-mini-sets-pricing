@@ -20,13 +20,13 @@ const [, , root, shots, tag] = process.argv;
     // reload with a given order and read the total
     const put = async o => { await p.evaluate(o => localStorage.setItem('ibraq-order', JSON.stringify(o)), o); await p.reload(); return total(); };
     await p.goto(base + '#' + l);
-    ok('six sets', await p.locator('.set').count() === 6 && await p.locator('.card:not(.set)').count() === 43);
+    ok('five sets', await p.locator('.set').count() === 5 && await p.locator('.card:not(.set)').count() === 40);
     ok('order', await p.evaluate(() => { const s = [...document.querySelectorAll('#list section')], d = [...document.querySelectorAll('#in>details')]; return !!s[0].querySelector('#elixir-de-bronze') && s.length === 8 && !!s[7].querySelector('.set') && !!d[7].querySelector('[href="#set-her"]') && document.querySelector('#cats').lastElementChild.dataset.c === 'sets'; }));
     ok('no undefined', !/undefined|NaN/.test(await p.innerText('body')));
-    await p.click('#cats [data-c=sets]'); ok('sets tab', await p.locator('.card').count() === 6);
+    await p.click('#cats [data-c=sets]'); ok('sets tab', await p.locator('.card').count() === 5);
     for (const i of await p.locator('.set img').all()) { await i.scrollIntoViewIfNeeded(); await p.waitForTimeout(80); ok('pic', await i.evaluate(x => x.decode().then(() => x.naturalWidth === 1350))); }
     await p.evaluate(() => scrollTo(0, 0)); await p.locator('.set').first().scrollIntoViewIfNeeded(); await p.waitForTimeout(150); await shot(1);
-    for (const [s, t] of [['her:0', 29], ['him:0', 29], ['musk:0', 24], ['musk:1', 24], ['tobacco3:0', 42]]) {
+    for (const [s, t] of [['her:0', 32], ['him:0', 29], ['tobacco3:0', 42]]) {
       await p.click(`.add[data-s="${s}"]`); ok(s, await total() === t);
       await p.click(`[data-s="${s}"] [data-d="1"]`); ok(s + ' x2', await total() === 2 * t);
       await p.click(`[data-s="${s}"] [data-d="-1"]`); if (s === 'her:0') await shot(2);
@@ -46,19 +46,19 @@ const [, , root, shots, tag] = process.argv;
       await p.click('#clear');
     }
     const D = ['emerald-soul|10', 'nude-coral|10', 'grey-pearl|10', 'white-regent|10', 'black-carbon|10', 'purple-heart|10'], o = (...k) => k.reduce((t, x) => ({...t, [x]: (t[x] || 0) + 1}), {});
-    const Q = 'musk-al-qamar-perfume|10', V = 'vintage-tobacco-10|10';
-    ok('her + him', await put(o(D[1], D[5], Q, V, D[4], D[3])) === 58);
-    ok('no double count', await put(o(D[1], D[5], Q, D[0])) === 41);
-    ok('her and three others', await put(o(D[1], D[5], Q, D[0], D[2], D[3])) === 61);
+    const Q = 'grey-pearl|10', M = 'musk-al-qamar|duo', V = 'vintage-tobacco-10|10';
+    ok('her + him', await put(o(D[1], D[5], Q, V, D[4], D[3])) === 61);
+    ok('no double count', await put(o(D[1], D[5], Q, D[0])) === 44);
+    ok('her and three others', await put(o(D[1], D[5], Q, D[0], D[4], D[3])) === 64);
     ok('coral oil not in offer', await put(o('nude-coral-oil|15', D[0], D[2])) === 36);
     ok('50 mL not in offer', await put(o('grey-pearl|50', 'white-regent|50', 'black-carbon|50')) === 72);
     ok('7 tobacco', await put({'cuban-tobacco-20|20': 7}) === 100);
-    ok('mixed musk no trio', await put(o(Q, 'musk-al-shams-oil|oil', 'musk-al-lail-perfume|10')) === 27);
+    ok('mini sets have no offer', await put(o(M, 'musk-al-shams|duo', 'musk-al-lail|duo', 'pomegranate-musk-minis|duo')) === 56);
     const t0 = Date.now(); await put(Object.fromEntries([...D, Q, V].map(k => [k, 99]))); if (Date.now() - t0 > 4000) console.log('SLOW', Date.now() - t0);
     await p.click('#see'); await p.click('#clear');
-    await p.click('#cats [data-c=sets]'); await p.selectOption('#sort', 'low'); ok('sort sets', await p.locator('.set').first().getAttribute('id') === 'set-musk'); await p.selectOption('#sort', 'cat');
+    await p.click('#cats [data-c=sets]'); await p.selectOption('#sort', 'low'); ok('sort sets', await p.locator('.set').first().getAttribute('id') === 'set-him'); await p.selectOption('#sort', 'cat');
     await p.click('#filter>summary'); await p.click('#filt [data-v=oud]'); await p.click('#apply'); ok('filter leaves sets', await p.locator('.card').count() === 6 && await p.locator('.set').count() === 0);
-    await p.click('#cats [data-c=sets]'); ok('sets clears filter', await p.locator('.set').count() === 6 && !(await p.innerText('#filterword')).includes('('));
+    await p.click('#cats [data-c=sets]'); ok('sets clears filter', await p.locator('.set').count() === 5 && !(await p.innerText('#filterword')).includes('('));
     await p.click('#menu>summary'); await p.locator('#in>details').last().locator('summary').click(); await p.click('#in a[href="#set-him"]'); ok('menu to set', await p.isVisible('#set-him'));
     await p.goto(base + '#full-moon'); ok('link', await p.isVisible('#full-moon')); await p.goto(base + '?a#set-her'); ok('set link', await p.isVisible('#set-her'));
     await p.click('.add[data-s="her:0"]'); await p.waitForTimeout(100);

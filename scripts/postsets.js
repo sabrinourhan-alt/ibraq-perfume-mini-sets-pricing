@@ -11,15 +11,11 @@ const bottle = f => {
 const T = {
   'nude-coral': ['Nude Coral', 'نود كورال'], 'purple-heart': ['Purple Heart', 'بيربل هارت'], 'emerald-soul': ['Emerald Soul', 'إيميرالد سول'], 'grey-pearl': ['Grey Pearl', 'جراي بيرل'],
   'white-regent': ['White Regent', 'وايت ريجينت'], 'black-carbon': ['Black Carbon', 'بلاك كاربون'], 'vintage-tobacco-10': ['Vintage Tobacco', 'فينتج توباكو'],
-  'musk-al-qamar-perfume': ['Musk Al-Qamar', 'مسك القمر'], 'musk-al-shams-perfume': ['Musk Al-Shams', 'مسك الشمس'], 'musk-al-lail-perfume': ['Musk Al-Lail', 'مسك الليل'],
-  'musk-al-qamar-oil': ['Al-Qamar oil', 'زيت القمر'], 'musk-al-shams-oil': ['Al-Shams oil', 'زيت الشمس'], 'musk-al-lail-oil': ['Al-Lail oil', 'زيت الليل'],
   'jamaican-tobacco-20': ['Jamaican', 'الجمايكي'], 'cuban-tobacco-20': ['Cuban', 'الكوبي'], 'greek-tobacco-20': ['Greek', 'اليوناني'], 'spanish-tobacco-20': ['Spanish', 'الإسباني'],
   'arabian-tobacco-20': ['Arabian', 'أريبيان'], 'french-tobacco-20': ['French', 'الفرنسي'], 'brazilian-tobacco-20': ['Brazilian', 'البرازيلي']};
-const M = ['qamar', 'shams', 'lail'];
 const sets = [
-  ['her', 'For Her', 'طقم لها', 'Set of 3, 10 mL', 'طقم من 3، 10 مل', ['nude-coral', 'purple-heart', 'musk-al-qamar-perfume'], 29, 33, '#4a1029', '#9a2f55'],
+  ['her', 'For Her', 'طقم لها', 'Set of 3, 10 mL', 'طقم من 3، 10 مل', ['nude-coral', 'purple-heart', 'grey-pearl'], 32, 36, '#4a1029', '#9a2f55'],
   ['him', 'For Him', 'طقم له', 'Set of 3, 10 mL', 'طقم من 3، 10 مل', ['vintage-tobacco-10', 'black-carbon', 'white-regent'], 29, 33, '#3d2415', '#8a5426'],
-  ['musk', 'Musk Trio', 'ثلاثية المسك', '3 perfumes or 3 oils', '3 عطور أو 3 زيوت', [...M.map(x => `musk-al-${x}-perfume`), ...M.map(x => `musk-al-${x}-oil`)], 24, 27, '#33324a', '#5d5b86'],
   ['tobacco3', 'Tobacco Trio', 'ثلاثية التوباكو', 'Set of 3, 20 mL', 'طقم من 3، 20 مل', ['cuban-tobacco-20', 'jamaican-tobacco-20', 'brazilian-tobacco-20'], 42, 48, '#5b2c0c', '#9a5418'],
   ['diamond3', 'Any 3 Diamonds', 'أي 3 من الدايموند', 'Mix and match, 10 mL', 'اختر ما تحب، 10 مل', ['emerald-soul', 'nude-coral', 'grey-pearl', 'white-regent', 'black-carbon', 'purple-heart'], 32, 36, '#2a2140', '#6a5798'],
   ['any-tobacco', 'Any 3 Tobacco', 'أي 3 من التوباكو', 'Mix and match, 20 mL', 'اختر ما تحب، 20 مل', ['jamaican-tobacco-20', 'cuban-tobacco-20', 'greek-tobacco-20', 'spanish-tobacco-20', 'arabian-tobacco-20', 'french-tobacco-20', 'brazilian-tobacco-20'], 42, 48, '#5b2c0c', '#9a5418']];
