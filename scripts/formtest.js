@@ -44,8 +44,8 @@ const [, , root, shots, tag] = process.argv;
     const t = await txt();
     ok('details in message', /73/.test(t) && t.includes(l === 'ar' ? 'سارة خليل' : 'Sara Khalil'));
     const want = tag === 'site' && l === 'ar'
-      ? '*بيانات التوصيل*\n*الاسم:* سارة خليل\n*رقم الهاتف:* ٠٣ ١٢٣ ٤٥٦\n*العنوان:* بيروت، شارع الحمرا، ط 3\n\n*المنتجات*\n\n• *التوباكو المكسيكي، 100 مل*\nرقم 27، الكمية 1، $45\n\n• *جراي بيرل دايموند، 50 مل*\nرقم 42، الكمية 1، $24\n\n*التوصيل:* $4\n*المجموع:* $73'
-      : `*Delivery details*\n*Name:* ${l === 'ar' ? 'سارة خليل' : 'Sara Khalil'}\n*Phone number:* ${l === 'ar' ? '٠٣ ١٢٣ ٤٥٦' : '03 123 456'}\n*Address:* ${l === 'ar' ? 'بيروت، شارع الحمرا، ط 3' : 'Beirut, Hamra street, floor 3'}\n\n*Products*\n\n• *Mexican Tobacco, 100 mL*\nItem 27, Quantity 1, $45\n\n• *Grey Pearl Diamond, 50 mL*\nItem 42, Quantity 1, $24\n\n*Delivery:* $4\n*Total:* $73`;
+      ? '*بيانات التوصيل*\n*الاسم:* سارة خليل\n*رقم الهاتف:* ٠٣ ١٢٣ ٤٥٦\n*العنوان:* بيروت، شارع الحمرا، ط 3\n\n*المنتجات*\n\n• *التوباكو المكسيكي، 100 مل*\nرقم 16، الكمية 1، $45\n\n• *جراي بيرل دايموند، 50 مل*\nرقم 31، الكمية 1، $24\n\n*التوصيل:* $4\n*المجموع:* $73'
+      : `*Delivery details*\n*Name:* ${l === 'ar' ? 'سارة خليل' : 'Sara Khalil'}\n*Phone number:* ${l === 'ar' ? '٠٣ ١٢٣ ٤٥٦' : '03 123 456'}\n*Address:* ${l === 'ar' ? 'بيروت، شارع الحمرا، ط 3' : 'Beirut, Hamra street, floor 3'}\n\n*Products*\n\n• *Mexican Tobacco, 100 mL*\nItem 16, Quantity 1, $45\n\n• *Grey Pearl Diamond, 50 mL*\nItem 31, Quantity 1, $24\n\n*Delivery:* $4\n*Total:* $73`;
     ok('exact message', t === want);
     if (w === 390 && h > 500) console.log(t + '\n(' + (await p.getAttribute('#send', 'href')).length + ')');
     await p.mouse.click(w / 2, 5);
