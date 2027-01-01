@@ -83,7 +83,12 @@ nav :is(#menu,#filter)>summary:hover,#sort:hover{text-decoration:underline;text-
 @media(min-width:1080px){.grid.sets{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #offer{margin:32px 0 -24px;padding:12px 16px;border-radius:12px;background:#faefd6;font-weight:600}
 #nudge{flex:1 0 100%;margin:0;padding:6px 12px;border-radius:8px;background:#faefd6;font-size:15px;font-weight:600;line-height:1.35}
-#nudge[hidden]{display:none}
+#nudge[hidden],#goal[hidden]{display:none}
+#goal{flex:1 0 100%;margin:0;padding:2px 4px 4px;font-size:15px;font-weight:600;line-height:1.4}
+#goal i{display:block;height:4px;margin-top:6px;border-radius:2px;background:#ece8f2;overflow:hidden}
+#goal i::after{content:'';display:block;height:100%;width:calc(var(--done,0)*100%);border-radius:2px;background:var(--gold);transition:width .35s}
+#goal.got{color:#7a5a12}
+@media(prefers-reduced-motion:reduce){#goal i::after{transition:none}}
 body:has(#filter[open],#menu[open]) #bar{display:none}
 #none{padding:56px 0;text-align:center;font-size:18px}
 #none button{display:block;min-height:44px;margin:18px auto 0;padding:0 20px;border:0;border-radius:10px;background:var(--plum);color:#fff;font:600 16px Figtree,'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
@@ -203,7 +208,7 @@ html[lang=ar] .num::before{content:'رقم ';font:500 14px 'IBM Plex Sans Arabic
 #ship input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--plum);cursor:pointer}
 #sum{flex-wrap:wrap;row-gap:4px}
 #send{flex:none}
-body.has{padding-bottom:118px}
+body.has{padding-bottom:max(160px,calc(var(--bar,0px) + 8px))}
 #edit{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:500 15px Figtree,'IBM Plex Sans Arabic',sans-serif;text-decoration:underline;cursor:pointer}
 #who{display:grid;gap:8px;flex:1 0 100%;padding:2px 4px 8px}
 #who[hidden],#edit[hidden],#oops[hidden]{display:none}
@@ -213,9 +218,7 @@ body.has{padding-bottom:118px}
 #who input[aria-invalid=true]{border:2px solid #b3261e}
 #oops{margin:0;color:#b3261e;font-size:15px;font-weight:600}
 #bar{max-height:100dvh;overflow-y:auto}
-@media(min-width:620px){#who{grid-template-columns:1fr 1fr 2fr;align-items:end}#oops{grid-column:1/-1}#shiprow{flex:0 0 auto;order:1;margin-inline-start:auto}#send{order:2}body.has{padding-bottom:70px}}
-body.has.tip{padding-bottom:180px}
-@media(min-width:620px){body.has.tip{padding-bottom:112px}}
+@media(min-width:620px){#who{grid-template-columns:1fr 1fr 2fr;align-items:end}#oops{grid-column:1/-1}#shiprow{flex:0 0 auto;order:1;margin-inline-start:auto}#send{order:2}body.has{padding-bottom:max(112px,calc(var(--bar,0px) + 8px))}}
 </style>
 <main class="w" id="list"></main>
 
@@ -289,7 +292,7 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
 <dialog id="look"><button type="button" id="shut"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11"/></svg></button><div id="full"></div></dialog>
 <div id="bar" role="region" aria-label="Your order" hidden><div class="w">
 <div id="lines" hidden></div>
-<div id="sum"><p id="nudge" role="status" hidden></p><div id="shiprow"><label id="ship"><input type="checkbox" id="delivery"><span id="shipword">Add delivery (+$4)</span></label><button type="button" id="edit" aria-controls="who" hidden>Delivery details</button></div>
+<div id="sum"><p id="goal" role="status"><span id="goalword"></span><i aria-hidden="true"></i></p><p id="nudge" role="status" hidden></p><div id="shiprow"><label id="ship"><input type="checkbox" id="delivery"><span id="shipword">Add delivery (+$4)</span></label><button type="button" id="edit" aria-controls="who" hidden>Delivery details</button></div>
 <div id="who" role="group" aria-label="Delivery details" hidden>
 <label><span id="lname">Name</span><input id="pname" autocomplete="name" maxlength="80" aria-describedby="oops"></label>
 <label><span id="lphone">Phone number</span><input id="pphone" type="tel" dir="auto" autocomplete="tel" maxlength="25" aria-describedby="oops"></label>
@@ -477,8 +480,8 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
   const sizesAr = {'Mini set, 10 mL + 6 mL oil': 'عطر 10 مل وزيت 6 مل', 'Box set, 3 bottles': '3 عطور', 'Box set, 12 x 20 mL': '12 عطرًا، 20 مل لكل عطر', 'Mini perfume, 10 mL': 'حجم صغير، 10 مل', 'Mini perfume oil': 'زيت عطري، حجم صغير', 'Perfume oil, 15 mL': 'زيت عطري، 15 مل'};
   const groupsAr = {new: 'جديدنا', tobacco: 'التوباكو', diamond: 'الدايموند', gemstone: 'الأحجار الكريمة', moon: 'مون', irth: 'إرث', musk: 'المسك'};
   const words = {
-    en: {best: 'Best sellers', bestTitle: 'IBRAQ best sellers', gifts: 'Gifts', giftsTitle: 'Gift sets', under: `Under $${under}`, slogan: ['A scent that', 'lives in memory'], contact: 'Contact us', up: 'Back to top', original: 'All perfumes are original', menu: 'Menu', add: 'Add', yours: 'Your order', products: 'Products', quantity: 'Quantity', unit: 'mL', sum: 'Total', clear: 'Clear order', ship: 'Add delivery', details: 'Delivery details', look: 'See details', shut: 'Close', name: 'Name', phone: 'Phone number', address: 'Address', hint: 'City, street, building, floor', oops: 'Please fill in your name, phone number and address.', oopsphone: 'Please check your phone number.', fee: 'Delivery', no: 'No', more: 'Add one', less: 'Remove one', count: n => n === 1 ? '1 item' : n + ' items', seeit: 'View order', hideit: 'Hide order', order: 'Order now', item: 'Item', all: 'All', allTitle: 'All perfumes', from: 'from ', cats: 'Categories', size: 'Size', filter: 'Filter', scent: 'Scent', forWho: 'For', sweet: 'Sweet', woody: 'Woody', floral: 'Floral', fresh: 'Fresh', oud: 'Oud', musk: 'Musk', him: 'For him', her: 'For her', both: 'For both', tip: 'Our suggestions, based on the scent. Anyone can wear any of them.', reset: 'Clear filters', sets: 'Sets of 3', addset: 'Add set', perfumes: 'Add perfumes', oils: 'Add oils', pick: 'Choose your 3', instead: 'instead of', anyof: 'Mix and match', either: 'All perfumes or all oils', set: 'Set', offers: 'Offers', offer: (p, v) => `Pick any 3 for ${p} and save ${v}. The discount comes off automatically.`, saved: v => `You save ${v} with your set offer.`, nudge: (n, v) => `Add 1 more to save ${v}: ${n}`, setalt: 'the bottles in this set', show: n => n === 1 ? 'Show 1 perfume' : `Show ${n} perfumes`, duo: 'Mini set', box: 'Box set', oil: 'Mini oil', none: 'No perfumes match these filters here.', sort: 'Sort perfumes', cat: 'Sort by category', low: 'Price: low to high', high: 'Price: high to low', mini: 'Mini perfume', save: v => `Save ${v}`, pic: 'bottle and fragrance notes', wa: 'on WhatsApp', note: 'Independent reseller of IBRAQ perfumes. This is not the official IBRAQ store.', line: 'A golden IBRAQ perfume bottle in warm light', comma: ', ', or: ' or '},
-    ar: {best: 'الأفضل مبيعاً', bestTitle: 'الأفضل مبيعاً لدى إبراق', gifts: 'هدايا', giftsTitle: 'أطقم الهدايا', under: `أقل من <bdi dir="ltr">$${under}</bdi>`, slogan: ['عطرٌ', 'يسكن الذاكرة'], contact: 'تواصل معنا', up: 'العودة إلى الأعلى', original: 'جميع العطور أصلية', menu: 'القائمة', add: 'أضف', yours: 'طلبك', products: 'المنتجات', quantity: 'الكمية', unit: 'مل', sum: 'المجموع', clear: 'إفراغ الطلب', ship: 'إضافة التوصيل', details: 'بيانات التوصيل', look: 'عرض التفاصيل', shut: 'إغلاق', name: 'الاسم', phone: 'رقم الهاتف', address: 'العنوان', hint: 'المدينة، الشارع، المبنى، الطابق', oops: 'يرجى إدخال الاسم ورقم الهاتف والعنوان.', oopsphone: 'يرجى التأكد من رقم الهاتف.', fee: 'التوصيل', no: 'لا', more: 'زيادة', less: 'إنقاص', count: n => 'العدد: ' + n, seeit: 'عرض الطلب', hideit: 'إخفاء الطلب', order: 'اطلب الآن', item: 'رقم', all: 'الكل', allTitle: 'جميع العطور', from: 'من ', cats: 'المجموعات', size: 'حجم العطر', filter: 'تصفية', scent: 'الرائحة', forWho: 'لمن؟', sweet: 'حلو', woody: 'خشبي', floral: 'زهري', fresh: 'منعش', oud: 'عود', musk: 'مسك', him: 'له', her: 'لها', both: 'للجنسين', tip: 'اقتراحاتنا حسب الرائحة، ويمكن للجميع استخدام أي عطر.', reset: 'إزالة التصفية', sets: 'أطقم من 3 عطور', addset: 'أضف الطقم', perfumes: 'أضف العطور', oils: 'أضف الزيوت', pick: 'اختر 3 عطور', instead: 'بدلاً من', anyof: 'اختر ما تحب', either: 'عطور أو زيوت', set: 'طقم', offers: 'العروض', offer: (p, v) => `اختر أي 3 بسعر ${p} ووفّر ${v}. يُحسب الخصم تلقائياً.`, saved: v => `وفّرت ${v} مع عرض الطقم.`, nudge: (n, v) => `أضف عطراً واحداً لتوفّر ${v}: ${n}`, setalt: 'صورة عطور الطقم', show: n => `عرض العطور (${n})`, duo: 'طقم صغير', box: 'علبة عطور', oil: 'زيت حجم صغير', none: 'لا توجد عطور تطابق هذه التصفية هنا.', sort: 'ترتيب حسب', cat: 'حسب المجموعة', low: 'السعر: الأقل أولاً', high: 'السعر: الأعلى أولاً', mini: 'عطر حجم صغير', save: v => `وفّر ${v}`, pic: 'صورة العطر ومكوناته', wa: 'عبر واتساب', note: 'بائع مستقل لعطور إبراق. هذا ليس متجر إبراق الرسمي.', line: 'زجاجة عطر إبراق ذهبية في ضوء دافئ', comma: '، ', or: ' أو '}
+    en: {best: 'Best sellers', bestTitle: 'IBRAQ best sellers', gifts: 'Gifts', giftsTitle: 'Gift sets', under: `Under $${under}`, slogan: ['A scent that', 'lives in memory'], contact: 'Contact us', up: 'Back to top', original: 'All perfumes are original', menu: 'Menu', add: 'Add', yours: 'Your order', products: 'Products', quantity: 'Quantity', unit: 'mL', sum: 'Total', clear: 'Clear order', ship: 'Add delivery', details: 'Delivery details', look: 'See details', shut: 'Close', name: 'Name', phone: 'Phone number', address: 'Address', hint: 'City, street, building, floor', oops: 'Please fill in your name, phone number and address.', oopsphone: 'Please check your phone number.', fee: 'Delivery', no: 'No', free: 'Free', reach: v => `Add ${v} more for free delivery`, almost: v => `Almost there! ${v} more for free delivery`, got: 'You’ve got free delivery!', more: 'Add one', less: 'Remove one', count: n => n === 1 ? '1 item' : n + ' items', seeit: 'View order', hideit: 'Hide order', order: 'Order now', item: 'Item', all: 'All', allTitle: 'All perfumes', from: 'from ', cats: 'Categories', size: 'Size', filter: 'Filter', scent: 'Scent', forWho: 'For', sweet: 'Sweet', woody: 'Woody', floral: 'Floral', fresh: 'Fresh', oud: 'Oud', musk: 'Musk', him: 'For him', her: 'For her', both: 'For both', tip: 'Our suggestions, based on the scent. Anyone can wear any of them.', reset: 'Clear filters', sets: 'Sets of 3', addset: 'Add set', perfumes: 'Add perfumes', oils: 'Add oils', pick: 'Choose your 3', instead: 'instead of', anyof: 'Mix and match', either: 'All perfumes or all oils', set: 'Set', offers: 'Offers', offer: (p, v) => `Pick any 3 for ${p} and save ${v}. The discount comes off automatically.`, saved: v => `You save ${v} with your set offer.`, nudge: (n, v) => `Add 1 more to save ${v}: ${n}`, setalt: 'the bottles in this set', show: n => n === 1 ? 'Show 1 perfume' : `Show ${n} perfumes`, duo: 'Mini set', box: 'Box set', oil: 'Mini oil', none: 'No perfumes match these filters here.', sort: 'Sort perfumes', cat: 'Sort by category', low: 'Price: low to high', high: 'Price: high to low', mini: 'Mini perfume', save: v => `Save ${v}`, pic: 'bottle and fragrance notes', wa: 'on WhatsApp', note: 'Independent reseller of IBRAQ perfumes. This is not the official IBRAQ store.', line: 'A golden IBRAQ perfume bottle in warm light', comma: ', ', or: ' or '},
+    ar: {best: 'الأفضل مبيعاً', bestTitle: 'الأفضل مبيعاً لدى إبراق', gifts: 'هدايا', giftsTitle: 'أطقم الهدايا', under: `أقل من <bdi dir="ltr">$${under}</bdi>`, slogan: ['عطرٌ', 'يسكن الذاكرة'], contact: 'تواصل معنا', up: 'العودة إلى الأعلى', original: 'جميع العطور أصلية', menu: 'القائمة', add: 'أضف', yours: 'طلبك', products: 'المنتجات', quantity: 'الكمية', unit: 'مل', sum: 'المجموع', clear: 'إفراغ الطلب', ship: 'إضافة التوصيل', details: 'بيانات التوصيل', look: 'عرض التفاصيل', shut: 'إغلاق', name: 'الاسم', phone: 'رقم الهاتف', address: 'العنوان', hint: 'المدينة، الشارع، المبنى، الطابق', oops: 'يرجى إدخال الاسم ورقم الهاتف والعنوان.', oopsphone: 'يرجى التأكد من رقم الهاتف.', fee: 'التوصيل', no: 'لا', free: 'مجاني', reach: v => `أضف ${v} لتحصل على توصيل مجاني`, almost: v => `اقتربت! بقي ${v} فقط للتوصيل المجاني`, got: 'حصلت على توصيل مجاني!', more: 'زيادة', less: 'إنقاص', count: n => 'العدد: ' + n, seeit: 'عرض الطلب', hideit: 'إخفاء الطلب', order: 'اطلب الآن', item: 'رقم', all: 'الكل', allTitle: 'جميع العطور', from: 'من ', cats: 'المجموعات', size: 'حجم العطر', filter: 'تصفية', scent: 'الرائحة', forWho: 'لمن؟', sweet: 'حلو', woody: 'خشبي', floral: 'زهري', fresh: 'منعش', oud: 'عود', musk: 'مسك', him: 'له', her: 'لها', both: 'للجنسين', tip: 'اقتراحاتنا حسب الرائحة، ويمكن للجميع استخدام أي عطر.', reset: 'إزالة التصفية', sets: 'أطقم من 3 عطور', addset: 'أضف الطقم', perfumes: 'أضف العطور', oils: 'أضف الزيوت', pick: 'اختر 3 عطور', instead: 'بدلاً من', anyof: 'اختر ما تحب', either: 'عطور أو زيوت', set: 'طقم', offers: 'العروض', offer: (p, v) => `اختر أي 3 بسعر ${p} ووفّر ${v}. يُحسب الخصم تلقائياً.`, saved: v => `وفّرت ${v} مع عرض الطقم.`, nudge: (n, v) => `أضف عطراً واحداً لتوفّر ${v}: ${n}`, setalt: 'صورة عطور الطقم', show: n => `عرض العطور (${n})`, duo: 'طقم صغير', box: 'علبة عطور', oil: 'زيت حجم صغير', none: 'لا توجد عطور تطابق هذه التصفية هنا.', sort: 'ترتيب حسب', cat: 'حسب المجموعة', low: 'السعر: الأقل أولاً', high: 'السعر: الأعلى أولاً', mini: 'عطر حجم صغير', save: v => `وفّر ${v}`, pic: 'صورة العطر ومكوناته', wa: 'عبر واتساب', note: 'بائع مستقل لعطور إبراق. هذا ليس متجر إبراق الرسمي.', line: 'زجاجة عطر إبراق ذهبية في ضوء دافئ', comma: '، ', or: ' أو '}
   };
   const $ = id => document.getElementById(id);
   let n = 0, cat = 'all', size = 'all', scent = 'all', forWho = 'all', lang = 'en';
@@ -494,7 +497,9 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
   const kindOf = i => i.two ? ml(i.p[0]) + w('or') + ml(i.p[2]) : ml(i.p[0]);
   const sizeOf = i => i.two ? `${ml(i.p[0])} ${usd(i.p[1])}${w('comma')}${ml(i.p[2])} ${usd(i.p[3])}` : `${ml(i.p[0])}${w('comma')}${usd(i.p[1])}`;
   // The order: 'file|size' -> quantity, kept on the shopper's own device.
-  const deliveryFee = 4;
+  // Delivery is free once the perfumes, after any set discount, come to freeFrom dollars.
+  const deliveryFee = 4, freeFrom = 70;
+  const feeFor = goods => goods >= freeFrom ? 0 : deliveryFee;
   let order = {}, delivery = false, asking = false, checked = false;
   // Delivery details stay on the shopper's own device and travel only in the WhatsApp message.
   const fields = ['name', 'phone', 'address'], person = {name: '', phone: '', address: ''};
@@ -560,7 +565,7 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
   // claude.ai shows this whole link in a pop-up, and Arabic letters turn into long codes there, so the order's own words stay in English.
   const wordsFor = () => words.en;
   // WhatsApp shows *text* as bold.
-  const message = (ls, total, deal) => {
+  const message = (ls, total, deal, fee) => {
     const t = wordsFor(), bold = x => `*${x}*`, line = (k, v) => `${bold(k + ':')} ${v}`;
     const size = z => +z ? `${z} ${t.unit}` : t[z], title = i => t === words.ar ? namesAr[i.file] || i.en : i.en;
     return [
@@ -568,11 +573,11 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
       bold(t.products),
       ...ls.map(l => `• ${bold(title(l.i) + t.comma + size(l.z))}\n${t.item} ${l.i.no}${t.comma}${t.quantity} ${l.q}${t.comma}$${l.cost}`),
       ...(deal.off ? [[bold(t.offers), ...deal.used.map(([d, n]) => `• ${setName(d, t === words.ar ? 'ar' : 'en')}${n > 1 ? ' × ' + n : ''}: -$${d.save * n}`)].join('\n')] : []),
-      [line(t.fee, delivery ? '$' + deliveryFee : t.no), line(t.sum, '$' + total)].join('\n')
+      [line(t.fee, !delivery ? t.no : fee ? '$' + fee : t.free), line(t.sum, '$' + total)].join('\n')
     ].join('\n\n');
   };
   const showOrder = () => {
-    const ls = lines(), deal = offersFor(order), total = ls.reduce((t, l) => t + l.cost, delivery ? deliveryFee : 0) - deal.off, near = nearly(deal.off), open = $('see').getAttribute('aria-expanded') === 'true' && ls.length > 0;
+    const ls = lines(), deal = offersFor(order), goods = ls.reduce((t, l) => t + l.cost, 0) - deal.off, fee = feeFor(goods), total = goods + (delivery ? fee : 0), left = freeFrom - goods, near = nearly(deal.off), open = $('see').getAttribute('aria-expanded') === 'true' && ls.length > 0;
     $('bar').hidden = !ls.length; document.body.classList.toggle('has', ls.length > 0);
     $('bar').setAttribute('aria-label', w('yours')); $('sendword').textContent = w('order');
     $('who').hidden = !delivery || !asking; $('edit').hidden = !delivery || asking; $('edit').textContent = w('details'); $('who').setAttribute('aria-label', w('details'));
@@ -581,13 +586,16 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
     $('paddress').placeholder = w('hint');
     const say = !bad.length ? '' : bad.length === 1 && bad[0] === 'phone' && person.phone.trim() ? w('oopsphone') : w('oops');
     $('oops').hidden = !say; if ($('oops').textContent !== say) $('oops').textContent = say;
-    $('delivery').checked = delivery; $('shipword').innerHTML = `${w('ship')} (<bdi dir="ltr">+$${deliveryFee}</bdi>)`;
-    $('send').href = `https://wa.me/${phone}?text=${encodeURIComponent(message(ls, total, deal))}`;
-    const tip = near ? w('nudge')(setName(near[0]), usd(near[1])) : deal.off ? w('saved')(usd(deal.off)) : '';
-    $('nudge').hidden = !tip || asking; if ($('nudge').innerHTML !== tip) $('nudge').innerHTML = tip; document.body.classList.toggle('tip', !!tip);
+    $('delivery').checked = delivery; $('shipword').innerHTML = `${w('ship')} (${fee ? `<bdi dir="ltr">+$${fee}</bdi>` : w('free').toLowerCase()})`;
+    const aim = left <= 0 ? w('got') : w(left <= 20 ? 'almost' : 'reach')(usd(left));
+    $('goal').hidden = asking; if ($('goalword').innerHTML !== aim) $('goalword').innerHTML = aim;
+    $('goal').style.setProperty('--done', Math.min(1, goods / freeFrom)); $('goal').classList.toggle('got', left <= 0);
+    $('send').href = `https://wa.me/${phone}?text=${encodeURIComponent(message(ls, total, deal, fee))}`;
+    const tip = near ? w('nudge')(whole(setName(near[0])), usd(near[1])) : deal.off ? w('saved')(usd(deal.off)) : '';
+    $('nudge').hidden = !tip || asking; if ($('nudge').innerHTML !== tip) $('nudge').innerHTML = tip;
     $('see').setAttribute('aria-expanded', open); $('lines').hidden = !open;
     $('count').innerHTML = `${w('count')(ls.reduce((t, l) => t + l.q, 0))}${w('comma')}${usd(total)}<small>${w(open ? 'hideit' : 'seeit')}</small>`;
-    $('lines').innerHTML = `<h2>${w('yours')}</h2><ul>${ls.map(l => `<li><span>${nameOf(l.i)}<small>${w('item')} ${l.i.no}${w('comma')}${sizeWord(l.z)}</small></span>${stepper(l.k, nameOf(l.i) + ' ' + sizeWord(l.z))}${usd(l.cost)}</li>`).join('')}${deal.used.map(([d, n]) => `<li><span>${setName(d)}${n > 1 ? ' × ' + n : ''}</span><span></span><bdi dir="ltr">−$${d.save * n}</bdi></li>`).join('')}${delivery ? `<li><span>${w('fee')}</span><span></span>${usd(deliveryFee)}</li>` : ''}</ul><button type="button" id="clear">${w('clear')}</button>`;
+    $('lines').innerHTML = `<h2>${w('yours')}</h2><ul>${ls.map(l => `<li><span>${nameOf(l.i)}<small>${w('item')} ${l.i.no}${w('comma')}${sizeWord(l.z)}</small></span>${stepper(l.k, nameOf(l.i) + ' ' + sizeWord(l.z))}${usd(l.cost)}</li>`).join('')}${deal.used.map(([d, n]) => `<li><span>${setName(d)}${n > 1 ? ' × ' + n : ''}</span><span></span><bdi dir="ltr">−$${d.save * n}</bdi></li>`).join('')}${delivery ? `<li><span>${w('fee')}</span><span></span>${fee ? usd(fee) : `<bdi>${w('free')}</bdi>`}</li>` : ''}</ul><button type="button" id="clear">${w('clear')}</button>`;
   };
   const save = () => { try { localStorage.setItem('ibraq-order', JSON.stringify(order)); localStorage.setItem('ibraq-delivery', delivery ? 'yes' : 'no'); localStorage.setItem('ibraq-person', JSON.stringify(person)); } catch {} };
   const refresh = () => { for (const b of document.querySelectorAll('.buy[data-f]')) b.innerHTML = buy(items.find(i => i.file === b.dataset.f)); for (const b of document.querySelectorAll('.buy[data-set]')) b.innerHTML = buySet(setOf(b.dataset.set)); };
@@ -702,7 +710,7 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
   // The small arrow shows only while the shopper scrolls back up, well down the page, and makes way for the big one at the bottom.
   let lastY = scrollY, goingUp = false, tall = 0;
   const float = () => $('rise').classList.toggle('off', !goingUp || scrollY < innerHeight * 1.5 || $('up').getBoundingClientRect().top < innerHeight - $('bar').offsetHeight);
-  addEventListener('scroll', () => { const d = scrollY - lastY, h = document.documentElement.scrollHeight; if (h !== tall) { tall = h; if (d < 0) lastY = scrollY; } else if (Math.abs(d) > 8) { goingUp = d < 0; lastY = scrollY; } float(); }, {passive: true}); addEventListener('resize', float);
+  addEventListener('scroll', () => { const d = scrollY - lastY, h = document.documentElement.scrollHeight; if (h !== tall) { tall = h; lastY = scrollY; } else if (Math.abs(d) > 8) { goingUp = d < 0; lastY = scrollY; } float(); }, {passive: true}); addEventListener('resize', float);
   const barSize = new ResizeObserver(() => { document.body.style.setProperty('--bar', $('bar').offsetHeight + 'px'); float(); }); barSize.observe($('bar'));
   $('rise').onclick = $('up').onclick = () => { scrollTo({top: 0}); $('menu').firstElementChild.focus({preventScroll: true}); };
   $('sort').onchange = () => { draw(); top(); };
