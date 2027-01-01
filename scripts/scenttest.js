@@ -26,7 +26,7 @@ const [, , root, shots, tag] = process.argv;
     for (const [f, v] of await p.locator('#filt [data-f]').evaluateAll(a => a.map(x => [x.dataset.f, x.dataset.v]))) {
       await chip(f, v); const n = await cards(), said = +(await p.innerText(`#filt [data-f="${f}"][data-v="${v}"] small`)).match(/\d+/)[0];
       ok(`${f} ${v} count`, n === said && n > 0); out.push(v + ' ' + n);
-      if (f === 'scent') { const word = (await p.innerText(`#filt [data-v="${v}"]`)).split(' (')[0].trim(); ok('tag shown ' + v, (await p.locator('.card .tags').allInnerTexts()).every(t => t.split(/\n/).includes(word))); }
+      if (f === 'scent') { const word = (await p.innerText(`#filt [data-v="${v}"]`)).split(' (')[0].trim(); ok('tag shown ' + v, await p.locator('.card .tags').evaluateAll((a, word) => a.every(t => [...t.children].some(x => x.textContent.trim() === word)), word)); }
       if (v === 'him') ok('two sections', await p.locator('section h2').count() === 2);
       await chip(f, v); ok('off again', await cards() === 45);
     }

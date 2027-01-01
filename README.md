@@ -6,7 +6,7 @@ The IBRAQ By Nourhan catalogue, in English and Arabic: 45 items (perfumes and bo
 
 | Folder | What it holds |
 | --- | --- |
-| `cat/` | The catalogue page (`index.html`) and its pictures. `img/` is English, `img/ar/` is Arabic. |
+| `cat/` | The catalogue page (`index.html`) and its pictures. `img/` is English, `img/ar/` is Arabic, `img/tile/` has the small bottle pictures that phones show two per row. |
 | `ar/post/` | The pictures with the price on them, for posting. `ar/post/ar/` is Arabic. |
 | `ar/items.json` | The list of perfumes, with the Arabic names and notes. |
 | `posters/` | The original poster designs that the pictures are made from. |
@@ -29,6 +29,7 @@ Run these from this folder. They need Node with Playwright, and Python with Pill
 ```sh
 python3 scripts/site.py                                      # Netlify copy: site/ibraqbynourhan.zip
 for i in 0 1 2; do node scripts/pics.js "$PWD" "$PWD/posters" $i en; done      # catalogue pictures (en or ar)
+node scripts/tiles.js "$PWD"                                          # small pictures for phones, the same for both languages
 node scripts/setpics.js "$PWD" "$PWD/posters"                            # catalogue pictures of the sets
 for i in 0 1 2; do node scripts/postpics.js "$PWD" "$PWD/posters" $i en; done  # posting pictures (en or ar)
 node scripts/postsets.js "$PWD" "$PWD/posters"                           # posting pictures of the sets
@@ -40,6 +41,7 @@ Tests, after running `site.py`:
 
 ```sh
 node scripts/sitetest.js "$PWD/site/ibraqbynourhan"
+node scripts/tiletest.js "$PWD/cat"
 for t in settest formtest scenttest; do node scripts/$t.js "$PWD/cat" "$PWD/ar" cat; done
 for t in cleantest acc toptest floattest uptest bandcheck headtest cattest; do node scripts/$t.js "$PWD"; done
 ```

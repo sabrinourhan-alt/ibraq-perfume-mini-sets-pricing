@@ -1,9 +1,9 @@
 import json, os, re, shutil
 SITE='https://ibraqbynourhan.netlify.app/'
 o='site/ibraqbynourhan/'
-os.makedirs(o+'img/ar',exist_ok=True)
+os.makedirs(o+'img/ar',exist_ok=True); os.makedirs(o+'img/tile',exist_ok=True)
 for x in json.load(open('ar/items.json')):
-    for d in ('img/','img/ar/'):
+    for d in ('img/','img/ar/','img/tile/'):
         shutil.copy(f'cat/{d}{x[0]}.jpg',o+d)
 import glob
 for f in glob.glob('cat/img/set-*.jpg')+glob.glob('cat/img/ar/set-*.jpg'): shutil.copy(f,o+f[4:])

@@ -232,6 +232,48 @@ footer .wa{margin:16px 0 18px;min-height:44px;padding:6px 18px;gap:8px;font-size
 footer .wa svg{width:20px;height:20px}
 footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
 </style>
+<style>
+.card picture{display:contents}
+.card source{display:none}
+.peek{display:none}
+#look{width:min(340px,calc(100vw - 32px));max-width:none;max-height:100dvh;margin:auto;padding:0;border:0;background:none;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#look::backdrop{background:#1c1530bf}
+#look .card{display:flex;flex-direction:column}
+#shut{display:grid;place-items:center;width:44px;height:44px;margin:4px 4px 8px;margin-inline-start:auto;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
+#shut svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#shut:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+html:has(#look[open]){overflow:hidden}
+/* Phones: two perfumes per row. A tap opens the full picture. */
+@media(max-width:619.98px){
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiles .card{display:flex;flex-direction:column;border-radius:14px;isolation:isolate}
+.tiles .card img{aspect-ratio:10/11}
+.tiles .foot,.tiles .band{display:contents}
+.tiles .tags{display:none}
+.tiles .num{order:1;position:relative;margin:4px 12px 0;padding:0;border:0;color:var(--soft);font-size:14px}
+.tiles .num::after{content:'';position:absolute;inset-inline-end:0;top:0;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%235a5070' stroke-width='1.3' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='7.6'/%3E%3Cpath d='M9 8.2v4.3M9 5.5v.1'/%3E%3C/svg%3E") center/18px no-repeat}
+.tiles h3.sr{order:2;position:static;width:auto;height:auto;margin:1px 12px 0;overflow:visible;clip-path:none;white-space:normal;font:400 18px/1.2 Marcellus,Georgia,serif}
+html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
+.tiles .cost{order:3;margin:3px 12px 0;color:var(--ink);line-height:1.3}
+.tiles .cost s{margin-inline-start:6px;opacity:1;color:var(--soft)}
+.tiles .cost small{margin:0;color:var(--soft)}
+.tiles .cost em{color:#7a5a12}
+.tiles .buy{order:4;display:grid;margin:auto 12px 12px;padding-top:10px;gap:0}
+.tiles .buy.two{align-content:start;gap:10px;margin-top:0;padding-top:4px}
+.tiles .opt{display:grid;gap:4px}
+.tiles .opt+.opt{margin:0;padding:0;border:0}
+.tiles .opt .cost{order:0;margin:0}
+.tiles .opt .cost span{color:var(--soft)}
+.tiles .buy :is(.add,.step){position:relative;z-index:2}
+.tiles .band .add{background:var(--c);color:#fff}
+.tiles .peek{display:block;position:absolute;inset:0;z-index:1;border:0;border-radius:14px;background:none;cursor:pointer;-webkit-tap-highlight-color:#2a214014}
+.tiles .peek:focus-visible{outline:3px solid #7a5cc0;outline-offset:-3px}
+@supports(grid-template-rows:subgrid){
+.tiles .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+.tiles .card img{grid-row:1}.tiles .num{grid-row:2}.tiles h3.sr{grid-row:3}.tiles .cost{grid-row:4}.tiles .buy{grid-row:5}.tiles .buy.two{grid-row:4/span 2}.tiles .opt .cost{grid-row:auto}
+}
+}
+</style>
 <footer>
 <div class="w">
 <button type="button" id="up"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg><span id="upword">Back to top</span></button><br>
@@ -241,6 +283,7 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
 </div>
 </footer>
 <button type="button" id="rise" class="off" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+<dialog id="look"><button type="button" id="shut"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11"/></svg></button><div id="full"></div></dialog>
 <div id="bar" role="region" aria-label="Your order" hidden><div class="w">
 <div id="lines" hidden></div>
 <div id="sum"><p id="nudge" role="status" hidden></p><div id="shiprow"><label id="ship"><input type="checkbox" id="delivery"><span id="shipword">Add delivery (+$4)</span></label><button type="button" id="edit" aria-controls="who" hidden>Delivery details</button></div>
@@ -424,8 +467,8 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
   const sizesAr = {'Mini set, 10 mL + 6 mL oil': 'عطر 10 مل وزيت 6 مل', 'Box set, 3 bottles': '3 عطور', 'Box set, 12 x 20 mL': '12 عطرًا، 20 مل لكل عطر', 'Mini perfume, 10 mL': 'حجم صغير، 10 مل', 'Mini perfume oil': 'زيت عطري، حجم صغير', 'Perfume oil, 15 mL': 'زيت عطري، 15 مل'};
   const groupsAr = {new: 'جديدنا', tobacco: 'التوباكو', diamond: 'الدايموند', gemstone: 'الأحجار الكريمة', moon: 'مون', irth: 'إرث', musk: 'المسك'};
   const words = {
-    en: {slogan: ['A scent that', 'lives in memory'], contact: 'Contact us', up: 'Back to top', original: 'All perfumes are original', menu: 'Menu', add: 'Add', yours: 'Your order', products: 'Products', quantity: 'Quantity', unit: 'mL', sum: 'Total', clear: 'Clear order', ship: 'Add delivery', details: 'Delivery details', name: 'Name', phone: 'Phone number', address: 'Address', hint: 'City, street, building, floor', oops: 'Please fill in your name, phone number and address.', oopsphone: 'Please check your phone number.', fee: 'Delivery', no: 'No', more: 'Add one', less: 'Remove one', count: n => n === 1 ? '1 item' : n + ' items', seeit: 'View order', hideit: 'Hide order', order: 'Order now', item: 'Item', all: 'All', allTitle: 'All perfumes', from: 'from ', cats: 'Categories', size: 'Size', filter: 'Filter', scent: 'Scent', forWho: 'For', sweet: 'Sweet', woody: 'Woody', floral: 'Floral', fresh: 'Fresh', oud: 'Oud', musk: 'Musk', him: 'For him', her: 'For her', both: 'For both', tip: 'Our suggestions, based on the scent. Anyone can wear any of them.', reset: 'Clear filters', sets: 'Sets of 3', addset: 'Add set', perfumes: 'Add perfumes', oils: 'Add oils', pick: 'Choose your 3', instead: 'instead of', anyof: 'Mix and match', either: 'All perfumes or all oils', set: 'Set', offers: 'Offers', offer: (p, v) => `Pick any 3 for ${p} and save ${v}. The discount comes off automatically.`, saved: v => `You save ${v} with your set offer.`, nudge: (n, v) => `Add 1 more to save ${v}: ${n}`, setalt: 'the bottles in this set', show: n => n === 1 ? 'Show 1 perfume' : `Show ${n} perfumes`, duo: 'Mini set', box: 'Box set', oil: 'Mini oil', none: 'No perfumes match these filters here.', sort: 'Sort perfumes', cat: 'Sort by category', low: 'Price: low to high', high: 'Price: high to low', mini: 'Mini perfume', save: v => `Save ${v}`, pic: 'bottle and fragrance notes', wa: 'on WhatsApp', note: 'Independent reseller of IBRAQ perfumes. This is not the official IBRAQ store.', line: 'A golden IBRAQ perfume bottle in warm light', comma: ', ', or: ' or '},
-    ar: {slogan: ['عطرٌ', 'يسكن الذاكرة'], contact: 'تواصل معنا', up: 'العودة إلى الأعلى', original: 'جميع العطور أصلية', menu: 'القائمة', add: 'أضف', yours: 'طلبك', products: 'المنتجات', quantity: 'الكمية', unit: 'مل', sum: 'المجموع', clear: 'إفراغ الطلب', ship: 'إضافة التوصيل', details: 'بيانات التوصيل', name: 'الاسم', phone: 'رقم الهاتف', address: 'العنوان', hint: 'المدينة، الشارع، المبنى، الطابق', oops: 'يرجى إدخال الاسم ورقم الهاتف والعنوان.', oopsphone: 'يرجى التأكد من رقم الهاتف.', fee: 'التوصيل', no: 'لا', more: 'زيادة', less: 'إنقاص', count: n => 'العدد: ' + n, seeit: 'عرض الطلب', hideit: 'إخفاء الطلب', order: 'اطلب الآن', item: 'رقم', all: 'الكل', allTitle: 'جميع العطور', from: 'من ', cats: 'المجموعات', size: 'حجم العطر', filter: 'تصفية', scent: 'الرائحة', forWho: 'لمن؟', sweet: 'حلو', woody: 'خشبي', floral: 'زهري', fresh: 'منعش', oud: 'عود', musk: 'مسك', him: 'له', her: 'لها', both: 'للجنسين', tip: 'اقتراحاتنا حسب الرائحة، ويمكن للجميع استخدام أي عطر.', reset: 'إزالة التصفية', sets: 'أطقم من 3 عطور', addset: 'أضف الطقم', perfumes: 'أضف العطور', oils: 'أضف الزيوت', pick: 'اختر 3 عطور', instead: 'بدلاً من', anyof: 'اختر ما تحب', either: 'عطور أو زيوت', set: 'طقم', offers: 'العروض', offer: (p, v) => `اختر أي 3 بسعر ${p} ووفّر ${v}. يُحسب الخصم تلقائياً.`, saved: v => `وفّرت ${v} مع عرض الطقم.`, nudge: (n, v) => `أضف عطراً واحداً لتوفّر ${v}: ${n}`, setalt: 'صورة عطور الطقم', show: n => `عرض العطور (${n})`, duo: 'طقم صغير', box: 'علبة عطور', oil: 'زيت حجم صغير', none: 'لا توجد عطور تطابق هذه التصفية هنا.', sort: 'ترتيب حسب', cat: 'حسب المجموعة', low: 'السعر: الأقل أولاً', high: 'السعر: الأعلى أولاً', mini: 'عطر حجم صغير', save: v => `وفّر ${v}`, pic: 'صورة العطر ومكوناته', wa: 'عبر واتساب', note: 'بائع مستقل لعطور إبراق. هذا ليس متجر إبراق الرسمي.', line: 'زجاجة عطر إبراق ذهبية في ضوء دافئ', comma: '، ', or: ' أو '}
+    en: {slogan: ['A scent that', 'lives in memory'], contact: 'Contact us', up: 'Back to top', original: 'All perfumes are original', menu: 'Menu', add: 'Add', yours: 'Your order', products: 'Products', quantity: 'Quantity', unit: 'mL', sum: 'Total', clear: 'Clear order', ship: 'Add delivery', details: 'Delivery details', look: 'See details', shut: 'Close', name: 'Name', phone: 'Phone number', address: 'Address', hint: 'City, street, building, floor', oops: 'Please fill in your name, phone number and address.', oopsphone: 'Please check your phone number.', fee: 'Delivery', no: 'No', more: 'Add one', less: 'Remove one', count: n => n === 1 ? '1 item' : n + ' items', seeit: 'View order', hideit: 'Hide order', order: 'Order now', item: 'Item', all: 'All', allTitle: 'All perfumes', from: 'from ', cats: 'Categories', size: 'Size', filter: 'Filter', scent: 'Scent', forWho: 'For', sweet: 'Sweet', woody: 'Woody', floral: 'Floral', fresh: 'Fresh', oud: 'Oud', musk: 'Musk', him: 'For him', her: 'For her', both: 'For both', tip: 'Our suggestions, based on the scent. Anyone can wear any of them.', reset: 'Clear filters', sets: 'Sets of 3', addset: 'Add set', perfumes: 'Add perfumes', oils: 'Add oils', pick: 'Choose your 3', instead: 'instead of', anyof: 'Mix and match', either: 'All perfumes or all oils', set: 'Set', offers: 'Offers', offer: (p, v) => `Pick any 3 for ${p} and save ${v}. The discount comes off automatically.`, saved: v => `You save ${v} with your set offer.`, nudge: (n, v) => `Add 1 more to save ${v}: ${n}`, setalt: 'the bottles in this set', show: n => n === 1 ? 'Show 1 perfume' : `Show ${n} perfumes`, duo: 'Mini set', box: 'Box set', oil: 'Mini oil', none: 'No perfumes match these filters here.', sort: 'Sort perfumes', cat: 'Sort by category', low: 'Price: low to high', high: 'Price: high to low', mini: 'Mini perfume', save: v => `Save ${v}`, pic: 'bottle and fragrance notes', wa: 'on WhatsApp', note: 'Independent reseller of IBRAQ perfumes. This is not the official IBRAQ store.', line: 'A golden IBRAQ perfume bottle in warm light', comma: ', ', or: ' or '},
+    ar: {slogan: ['عطرٌ', 'يسكن الذاكرة'], contact: 'تواصل معنا', up: 'العودة إلى الأعلى', original: 'جميع العطور أصلية', menu: 'القائمة', add: 'أضف', yours: 'طلبك', products: 'المنتجات', quantity: 'الكمية', unit: 'مل', sum: 'المجموع', clear: 'إفراغ الطلب', ship: 'إضافة التوصيل', details: 'بيانات التوصيل', look: 'عرض التفاصيل', shut: 'إغلاق', name: 'الاسم', phone: 'رقم الهاتف', address: 'العنوان', hint: 'المدينة، الشارع، المبنى، الطابق', oops: 'يرجى إدخال الاسم ورقم الهاتف والعنوان.', oopsphone: 'يرجى التأكد من رقم الهاتف.', fee: 'التوصيل', no: 'لا', more: 'زيادة', less: 'إنقاص', count: n => 'العدد: ' + n, seeit: 'عرض الطلب', hideit: 'إخفاء الطلب', order: 'اطلب الآن', item: 'رقم', all: 'الكل', allTitle: 'جميع العطور', from: 'من ', cats: 'المجموعات', size: 'حجم العطر', filter: 'تصفية', scent: 'الرائحة', forWho: 'لمن؟', sweet: 'حلو', woody: 'خشبي', floral: 'زهري', fresh: 'منعش', oud: 'عود', musk: 'مسك', him: 'له', her: 'لها', both: 'للجنسين', tip: 'اقتراحاتنا حسب الرائحة، ويمكن للجميع استخدام أي عطر.', reset: 'إزالة التصفية', sets: 'أطقم من 3 عطور', addset: 'أضف الطقم', perfumes: 'أضف العطور', oils: 'أضف الزيوت', pick: 'اختر 3 عطور', instead: 'بدلاً من', anyof: 'اختر ما تحب', either: 'عطور أو زيوت', set: 'طقم', offers: 'العروض', offer: (p, v) => `اختر أي 3 بسعر ${p} ووفّر ${v}. يُحسب الخصم تلقائياً.`, saved: v => `وفّرت ${v} مع عرض الطقم.`, nudge: (n, v) => `أضف عطراً واحداً لتوفّر ${v}: ${n}`, setalt: 'صورة عطور الطقم', show: n => `عرض العطور (${n})`, duo: 'طقم صغير', box: 'علبة عطور', oil: 'زيت حجم صغير', none: 'لا توجد عطور تطابق هذه التصفية هنا.', sort: 'ترتيب حسب', cat: 'حسب المجموعة', low: 'السعر: الأقل أولاً', high: 'السعر: الأعلى أولاً', mini: 'عطر حجم صغير', save: v => `وفّر ${v}`, pic: 'صورة العطر ومكوناته', wa: 'عبر واتساب', note: 'بائع مستقل لعطور إبراق. هذا ليس متجر إبراق الرسمي.', line: 'زجاجة عطر إبراق ذهبية في ضوء دافئ', comma: '، ', or: ' أو '}
   };
   const $ = id => document.getElementById(id);
   let n = 0, cat = 'all', size = 'all', scent = 'all', forWho = 'all', lang = 'en';
@@ -456,12 +499,14 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
     const button = order[k] ? stepper(k, label) : `<button type="button" class="add" data-k="${k}" data-d="1" aria-label="${w('add')}: ${label}">${w('add')}</button>`;
     return i.two ? `<div class="opt"><div class="cost"><span>${sizeWord(z)}</span><b>${usd(i.sizes[z])}</b></div>${button}</div>` : button;
   }).join('');
-  const card = (i, k) => `
-      <article class="card" id="${i.file}">
-        <img src="img/${lang === 'ar' ? 'ar/' : ''}${i.file}.jpg" width="1350" height="1485" ${k < 2 ? '' : 'loading="lazy"'} alt="${nameOf(i)}${w('comma')}${kindOf(i)}: ${w('pic')}">
-        <h3 class="sr">${nameOf(i)}</h3>
-        <div class="band" style="background:${bands[i.file] || '#2a2140'}">${i.two ? '' : `<div class="cost"><b>${usd(i.low)}</b>${originals[i.file] ? `<s>${usd(originals[i.file])}</s>` : ''}<small>${ml(i.p[0])}${originals[i.file] ? `${w('comma')}<em>${w('save')(usd(originals[i.file] - i.low))}</em>` : ''}</small></div>`}<div class="buy${i.two ? ' two' : ''}" data-f="${i.file}">${buy(i)}</div></div>
-        <div class="foot"><span class="num" aria-label="${w('item')} ${i.no}">${i.no}</span><ul class="tags">${i.scents.map(x => `<li>${w(x)}</li>`).join('')}<li class="who">${w(i.who)}</li></ul></div>
+  // Keeps a size, and a name such as Al-Qamar, on one line.
+  const whole = t => t.replace(/(\d+) (?=mL|مل)/g, '$1\u00a0').replace('mL oil', 'mL\u00a0oil');
+  const card = (i, k, big, open) => `
+      <article class="card"${open ? '' : ` id="${i.file}"`}>
+        <picture>${big ? '' : `<source media="(max-width:619.98px)" srcset="img/tile/${i.file}.jpg">`}<img src="img/${lang === 'ar' ? 'ar/' : ''}${i.file}.jpg" width="1350" height="1485" ${k < 2 ? '' : 'loading="lazy"'} alt="${nameOf(i)}${w('comma')}${kindOf(i)}: ${w('pic')}"></picture>
+        <h3 class="sr">${nameOf(i).replace(/-/g, '-\u2060')}</h3>
+        <div class="band" style="--c:${bands[i.file] || '#2a2140'};background:var(--c)">${i.two ? '' : `<div class="cost"><b>${usd(i.low)}</b>${originals[i.file] ? `<s>${usd(originals[i.file])}</s>` : ''}<small>${whole(ml(i.p[0]))}${originals[i.file] ? `${w('comma')}<em>${w('save')(usd(originals[i.file] - i.low))}</em>` : ''}</small></div>`}<div class="buy${i.two ? ' two' : ''}" data-f="${i.file}">${buy(i)}</div></div>
+        <div class="foot"><span class="num" aria-label="${w('item')} ${i.no}">${i.no}</span><ul class="tags">${i.scents.map(x => `<li>${w(x)}</li>`).join('')}<li class="who">${w(i.who)}</li></ul></div>${big ? '' : `<button type="button" class="peek" data-look="${i.file}" aria-label="${w('look')}: ${nameOf(i)}${w('comma')}${kindOf(i)}"></button>`}
       </article>`;
   // Sizes: millilitres where the item has them, otherwise 'oil' or 'box'. A mini set of two is 'duo'.
   const keyOf = t => /^Mini set/.test(t) ? 'duo' : /^Box set/.test(t) ? 'box' : (t.match(/(\d+) mL/) || [])[1] || (/oil/i.test(t) ? 'oil' : 'box');
@@ -568,7 +613,7 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
         <div class="foot"><span class="num" aria-label="${w('set')} ${d.no}"><bdi>${d.no}</bdi></span><ul class="tags"><li>${d.any ? w('anyof') : d.options.length > 1 ? w('either') : w('sets')}</li></ul></div>
       </article>`;
   const setSection = list => `<section><h2>${w('sets')}</h2><div class="grid sets">${list.map(setCard).join('')}</div></section>`;
-  const section = (title, list) => `<section><h2>${title}</h2><div class="grid">${list.map(card).join('')}</div></section>`;
+  const section = (title, list, big) => `<section><h2>${title}</h2><div class="grid${big ? '' : ' tiles'}">${list.map((i, k) => card(i, k, big)).join('')}</div></section>`;
   const draw = () => {
     const sort = $('sort').value, shown = items.filter(i => inCat(i) && passes(i));
     if (sort === 'low') shown.sort((a, b) => lowOf(a) - lowOf(b) || a.no - b.no);
@@ -578,7 +623,7 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
     $('list').innerHTML = cat === 'sets' ? setSection([...sets].sort((a, b) => by * (a.price - b.price))) : (any ? `<p id="offer" tabindex="-1">${w('offer')(usd(any.price), usd(any.save))}</p>` : '') + (!shown.length ? `<div id="none">${w('none')}<button type="button">${w('reset')}</button></div>` : sort === 'cat' && (forWho === 'him' || forWho === 'her')
       ? [forWho, 'both'].filter(x => shown.some(i => i.who === x)).map(x => section(w(x), shown.filter(i => i.who === x))).join('')
       : sort === 'cat'
-      ? groups.filter(g => shown.some(i => i.g === g[0])).map(g => section(groupOf(g), shown.filter(i => i.g === g[0]))).join('')
+      ? groups.filter(g => shown.some(i => i.g === g[0])).map(g => section(groupOf(g), shown.filter(i => i.g === g[0]), g === groups[0])).join('')
       : section(title, shown)) + (cat === 'all' && plain && !by ? setSection(sets) : '');
     for (const b of $('cats').children) b.setAttribute('aria-pressed', b.dataset.c === cat);
     const on = Object.values(chosen()).filter(v => v !== 'all').length;
@@ -606,6 +651,11 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
   $('lang').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.l !== lang) { setLang(b.dataset.l); $('lang').querySelector('[aria-pressed=false]').focus({preventScroll: true}); try { localStorage.setItem('ibraq-lang', lang); } catch {} } };
   $('cats').onclick = e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; if (cat === 'sets') resetFilters(); draw(); top(); centre(b); } };
   $('list').addEventListener('click', change);
+  // The full picture of one perfume, over the page.
+  const look = $('look');
+  $('list').addEventListener('click', e => { const b = e.target.closest('[data-look]'); if (!b) return; const i = items.find(x => x.file === b.dataset.look); $('shut').setAttribute('aria-label', w('shut')); look.setAttribute('aria-label', nameOf(i)); $('full').innerHTML = card(i, 0, true, true); look.showModal(); look.scrollTop = 0; });
+  look.addEventListener('click', e => { if (e.target === look || e.target === $('full') || e.target.closest('#shut')) look.close(); else change(e); });
+  look.addEventListener('close', () => { $('full').innerHTML = ''; });
   const ask = on => { asking = on; if (on) $('see').setAttribute('aria-expanded', false); showOrder(); };
   $('delivery').onchange = () => { delivery = $('delivery').checked; checked = false; save(); ask(delivery && wrong().length > 0); };
   $('edit').onclick = () => { ask(true); $('pname').focus(); };
@@ -638,9 +688,9 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
   document.fonts.addEventListener('loadingdone', fitName);
   addEventListener('resize', fitName);
   // The small arrow shows only while the shopper scrolls back up, well down the page, and makes way for the big one at the bottom.
-  let lastY = scrollY, goingUp = false;
+  let lastY = scrollY, goingUp = false, tall = 0;
   const float = () => $('rise').classList.toggle('off', !goingUp || scrollY < innerHeight * 1.5 || $('up').getBoundingClientRect().top < innerHeight - $('bar').offsetHeight);
-  addEventListener('scroll', () => { const d = scrollY - lastY; if (Math.abs(d) > 8) { goingUp = d < 0; lastY = scrollY; } float(); }, {passive: true}); addEventListener('resize', float);
+  addEventListener('scroll', () => { const d = scrollY - lastY, h = document.documentElement.scrollHeight; if (h !== tall) { tall = h; if (d < 0) lastY = scrollY; } else if (Math.abs(d) > 8) { goingUp = d < 0; lastY = scrollY; } float(); }, {passive: true}); addEventListener('resize', float);
   const barSize = new ResizeObserver(() => { document.body.style.setProperty('--bar', $('bar').offsetHeight + 'px'); float(); }); barSize.observe($('bar'));
   $('rise').onclick = $('up').onclick = () => { scrollTo({top: 0}); $('menu').firstElementChild.focus({preventScroll: true}); };
   $('sort').onchange = () => { draw(); top(); };
