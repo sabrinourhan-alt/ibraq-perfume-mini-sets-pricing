@@ -25,28 +25,28 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
 
 <style>
-header{background:var(--plum);color:#fff;text-align:center;padding:34px 0 16px}
+header{background:var(--plum);color:#fff;text-align:center;position:relative;padding:44px 0 14px}
+@media(min-width:720px){header{padding:30px 0 20px}}
 header h1{font-size:clamp(27px,8.2vw,76px);white-space:nowrap}
-header #original{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:8px;color:var(--gold);font-weight:500;font-size:14px;white-space:nowrap}
+header #original{margin-top:8px;display:flex;justify-content:center;align-items:center;gap:8px;color:var(--gold);font-weight:500;font-size:14px;white-space:nowrap}
 #original::before,#original::after{content:'';flex:0 1 26px;height:1px;background:#e8bd6d80}
 #original :is(svg,span){flex:none}
-#lang{display:inline-flex;margin-top:8px}
-#lang button{position:relative;min-height:44px;padding:0 18px;border:0;background:none;color:#cfc5e2;font:500 14px Figtree,'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
-#lang button+button::before{content:'';position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:1px;background:#6d6290}
-#lang button[aria-pressed=true]{color:#fff;font-weight:600}
-#lang button[aria-pressed=true]::after{content:'';position:absolute;inset:auto 18px 6px;height:2px;background:var(--gold)}
+#lang{position:absolute;top:2px;inset-inline-end:6px}
+#lang button{min-height:44px;padding:0 14px;border:0;background:none;color:#cfc5e2;font:500 14px Figtree,'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+#lang button:hover{color:#fff}
+#lang button[aria-pressed=true]{display:none}
 #lang button:focus-visible{outline:3px solid #fff;outline-offset:-4px}
 html[lang=ar] body,html[lang=ar] nav :is(button,summary,select){font-family:'IBM Plex Sans Arabic',Figtree,sans-serif}
 html[lang=ar] :is(section h2,#in summary){font-family:'El Messiri',Marcellus,serif;line-height:1.3}
 header p{margin:8px auto 0;max-width:36em;color:#cfc5e2;font-size:14px;text-wrap:balance}
 #hero{background:#f8f2e8;overflow:hidden}
-#hero .w{display:flex;align-items:center;justify-content:center;gap:clamp(20px,6vw,80px);padding-block:10px}
+#hero .w{display:flex;align-items:center;justify-content:center;gap:clamp(20px,6vw,80px);padding-block:6px}
 #slogan{margin:0;color:var(--plum);white-space:nowrap;font:400 clamp(32px,10vw,60px)/1.05 'Pinyon Script',cursive}
 #slogan span{display:block}
 html[lang=ar] #slogan{font:400 clamp(32px,9.8vw,54px)/1.7 Gulzar,'El Messiri',serif;word-spacing:.18em;position:relative;top:.24em}
 html[lang=ar] #slogan span{display:inline}
 @media(min-width:720px){#slogan span{display:inline}}
-.line{display:block;flex:none;width:auto;height:clamp(100px,14vw,160px);mix-blend-mode:multiply}
+.line{display:block;flex:none;width:auto;height:clamp(84px,11vw,130px);mix-blend-mode:multiply}
 nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #e4dfec}
 nav .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 28px;padding-block:6px}
 nav button,nav summary,nav select{min-height:44px;border:1px solid #cfc7dd;border-radius:10px;background:#fff;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
@@ -73,9 +73,11 @@ nav :is(#menu,#filter)>summary:hover,#sort:hover{text-decoration:underline;text-
 #ends{display:flex;justify-content:space-between;gap:12px;position:sticky;bottom:-16px;margin-bottom:-16px;padding:10px 0 16px;background:#fff}
 #ends #apply{flex:1;background:var(--gold);border-color:var(--gold)}
 @media(min-width:620px){#filt{inset-inline:auto max(20px,calc((100% - 1200px)/2));width:500px;border:1px solid #cfc7dd;border-radius:0 0 16px 16px}}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.tags li{padding:3px 10px;border-radius:8px;background:#f0ecf7;font-size:14px;font-weight:500;line-height:1.4}
-.tags li.who{background:#faefd6}
+.tags{flex:1;display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none;font-size:14px;line-height:1.5;color:var(--soft)}
+.tags li{white-space:nowrap}
+.tags li:not(.who):has(+li:not(.who))::after{content:'·';content:'·' / '';margin-inline:4px;color:#a5823a}
+.tags .who{margin-inline-start:auto;padding-inline-start:4px;color:#7a5a12;font-weight:500}
+@media(min-width:1080px){.tags{font-size:13px}}
 @media(min-width:1080px){.grid.sets{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #offer{margin:32px 0 -24px;padding:12px 16px;border-radius:12px;background:#faefd6;font-weight:600}
 #nudge{flex:1 0 100%;margin:0;padding:6px 12px;border-radius:8px;background:#faefd6;font-size:15px;font-weight:600;line-height:1.35}
@@ -120,7 +122,6 @@ nav .w{grid-template-columns:auto minmax(0,1fr);padding-block:2px 0}
 <div class="w">
 <h1>IBRAQ By Nourhan</h1>
 <p id="original"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.3 10.3l2.6 2.6 4.8-5.4"/></svg><span id="originalword">All perfumes are original</span></p>
-<p id="intro">Tap Add, then order on WhatsApp</p>
 <div id="lang" role="group" aria-label="Language / اللغة"><button type="button" lang="en" data-l="en" aria-pressed="true">English</button><button type="button" lang="ar" data-l="ar" aria-pressed="false">العربية</button></div>
 </div>
 </header>
@@ -133,6 +134,7 @@ nav .w{grid-template-columns:auto minmax(0,1fr);padding-block:2px 0}
 
 <style>
 section{padding:48px 0 16px}
+@media(max-width:719px){section:first-child{padding-top:28px}section h2{margin-bottom:18px}}
 section h2{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 24px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -164,8 +166,10 @@ section h2{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
 .set .cost em{margin-inline-start:auto}
 .set .buy>*{flex:1 1 0;padding-inline:8px}
 .set .buy .step{padding:0}
-.foot{display:flex;align-items:center;gap:10px;padding:12px 14px}
-.num{display:grid;place-items:center;flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:var(--plum);color:#fff;font-weight:700;font-size:15px}
+.foot{display:flex;align-items:baseline;padding:12px}
+.num{flex:none;margin-inline-end:7px;padding-inline-end:7px;border-inline-end:1px solid #d9d2e5;color:var(--ink);font:400 16px/1.3 Marcellus,Georgia,serif;white-space:nowrap}
+.num::before{content:'No. '}
+html[lang=ar] .num::before{content:'رقم ';font:500 14px 'IBM Plex Sans Arabic',sans-serif}
 .add,.step{min-height:44px;border-radius:10px;font:600 15px Figtree,'IBM Plex Sans Arabic',sans-serif}
 .add{padding:6px 16px;border:0;background:var(--plum);color:#fff;cursor:pointer;white-space:nowrap}
 .add:hover{background:#40335f}
@@ -420,8 +424,8 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
   const sizesAr = {'Mini set, 10 mL + 6 mL oil': 'عطر 10 مل وزيت 6 مل', 'Box set, 3 bottles': '3 عطور', 'Box set, 12 x 20 mL': '12 عطرًا، 20 مل لكل عطر', 'Mini perfume, 10 mL': 'حجم صغير، 10 مل', 'Mini perfume oil': 'زيت عطري، حجم صغير', 'Perfume oil, 15 mL': 'زيت عطري، 15 مل'};
   const groupsAr = {new: 'جديدنا', tobacco: 'التوباكو', diamond: 'الدايموند', gemstone: 'الأحجار الكريمة', moon: 'مون', irth: 'إرث', musk: 'المسك'};
   const words = {
-    en: {slogan: ['A scent that', 'lives in memory'], contact: 'Contact us', up: 'Back to top', original: 'All perfumes are original', intro: 'Tap Add, then order on WhatsApp', menu: 'Menu', add: 'Add', yours: 'Your order', products: 'Products', quantity: 'Quantity', unit: 'mL', sum: 'Total', clear: 'Clear order', ship: 'Add delivery', details: 'Delivery details', name: 'Name', phone: 'Phone number', address: 'Address', hint: 'City, street, building, floor', oops: 'Please fill in your name, phone number and address.', oopsphone: 'Please check your phone number.', fee: 'Delivery', no: 'No', more: 'Add one', less: 'Remove one', count: n => n === 1 ? '1 item' : n + ' items', seeit: 'View order', hideit: 'Hide order', order: 'Order now', item: 'Item', all: 'All', allTitle: 'All perfumes', from: 'from ', cats: 'Categories', size: 'Size', filter: 'Filter', scent: 'Scent', forWho: 'For', sweet: 'Sweet', woody: 'Woody', floral: 'Floral', fresh: 'Fresh', oud: 'Oud', musk: 'Musk', him: 'For him', her: 'For her', both: 'For both', tip: 'Our suggestions, based on the scent. Anyone can wear any of them.', reset: 'Clear filters', sets: 'Sets of 3', addset: 'Add set', perfumes: 'Add perfumes', oils: 'Add oils', pick: 'Choose your 3', instead: 'instead of', anyof: 'Mix and match', either: 'All perfumes or all oils', set: 'Set', offers: 'Offers', offer: (p, v) => `Pick any 3 for ${p} and save ${v}. The discount comes off automatically.`, saved: v => `You save ${v} with your set offer.`, nudge: (n, v) => `Add 1 more to save ${v}: ${n}`, setalt: 'the bottles in this set', show: n => n === 1 ? 'Show 1 perfume' : `Show ${n} perfumes`, duo: 'Mini set', box: 'Box set', oil: 'Mini oil', none: 'No perfumes match these filters here.', sort: 'Sort perfumes', cat: 'Sort by category', low: 'Price: low to high', high: 'Price: high to low', mini: 'Mini perfume', save: v => `Save ${v}`, pic: 'bottle and fragrance notes', wa: 'on WhatsApp', note: 'Independent reseller of IBRAQ perfumes. This is not the official IBRAQ store.', line: 'A golden IBRAQ perfume bottle in warm light', comma: ', ', or: ' or '},
-    ar: {slogan: ['عطرٌ', 'يسكن الذاكرة'], contact: 'تواصل معنا', up: 'العودة إلى الأعلى', original: 'جميع العطور أصلية', intro: 'اضغط «أضف» ثم اطلب عبر واتساب', menu: 'القائمة', add: 'أضف', yours: 'طلبك', products: 'المنتجات', quantity: 'الكمية', unit: 'مل', sum: 'المجموع', clear: 'إفراغ الطلب', ship: 'إضافة التوصيل', details: 'بيانات التوصيل', name: 'الاسم', phone: 'رقم الهاتف', address: 'العنوان', hint: 'المدينة، الشارع، المبنى، الطابق', oops: 'يرجى إدخال الاسم ورقم الهاتف والعنوان.', oopsphone: 'يرجى التأكد من رقم الهاتف.', fee: 'التوصيل', no: 'لا', more: 'زيادة', less: 'إنقاص', count: n => 'العدد: ' + n, seeit: 'عرض الطلب', hideit: 'إخفاء الطلب', order: 'اطلب الآن', item: 'رقم', all: 'الكل', allTitle: 'جميع العطور', from: 'من ', cats: 'المجموعات', size: 'حجم العطر', filter: 'تصفية', scent: 'الرائحة', forWho: 'لمن؟', sweet: 'حلو', woody: 'خشبي', floral: 'زهري', fresh: 'منعش', oud: 'عود', musk: 'مسك', him: 'له', her: 'لها', both: 'للجنسين', tip: 'اقتراحاتنا حسب الرائحة، ويمكن للجميع استخدام أي عطر.', reset: 'إزالة التصفية', sets: 'أطقم من 3 عطور', addset: 'أضف الطقم', perfumes: 'أضف العطور', oils: 'أضف الزيوت', pick: 'اختر 3 عطور', instead: 'بدلاً من', anyof: 'اختر ما تحب', either: 'عطور أو زيوت', set: 'طقم', offers: 'العروض', offer: (p, v) => `اختر أي 3 بسعر ${p} ووفّر ${v}. يُحسب الخصم تلقائياً.`, saved: v => `وفّرت ${v} مع عرض الطقم.`, nudge: (n, v) => `أضف عطراً واحداً لتوفّر ${v}: ${n}`, setalt: 'صورة عطور الطقم', show: n => `عرض العطور (${n})`, duo: 'طقم صغير', box: 'علبة عطور', oil: 'زيت حجم صغير', none: 'لا توجد عطور تطابق هذه التصفية هنا.', sort: 'ترتيب حسب', cat: 'حسب المجموعة', low: 'السعر: الأقل أولاً', high: 'السعر: الأعلى أولاً', mini: 'عطر حجم صغير', save: v => `وفّر ${v}`, pic: 'صورة العطر ومكوناته', wa: 'عبر واتساب', note: 'بائع مستقل لعطور إبراق. هذا ليس متجر إبراق الرسمي.', line: 'زجاجة عطر إبراق ذهبية في ضوء دافئ', comma: '، ', or: ' أو '}
+    en: {slogan: ['A scent that', 'lives in memory'], contact: 'Contact us', up: 'Back to top', original: 'All perfumes are original', menu: 'Menu', add: 'Add', yours: 'Your order', products: 'Products', quantity: 'Quantity', unit: 'mL', sum: 'Total', clear: 'Clear order', ship: 'Add delivery', details: 'Delivery details', name: 'Name', phone: 'Phone number', address: 'Address', hint: 'City, street, building, floor', oops: 'Please fill in your name, phone number and address.', oopsphone: 'Please check your phone number.', fee: 'Delivery', no: 'No', more: 'Add one', less: 'Remove one', count: n => n === 1 ? '1 item' : n + ' items', seeit: 'View order', hideit: 'Hide order', order: 'Order now', item: 'Item', all: 'All', allTitle: 'All perfumes', from: 'from ', cats: 'Categories', size: 'Size', filter: 'Filter', scent: 'Scent', forWho: 'For', sweet: 'Sweet', woody: 'Woody', floral: 'Floral', fresh: 'Fresh', oud: 'Oud', musk: 'Musk', him: 'For him', her: 'For her', both: 'For both', tip: 'Our suggestions, based on the scent. Anyone can wear any of them.', reset: 'Clear filters', sets: 'Sets of 3', addset: 'Add set', perfumes: 'Add perfumes', oils: 'Add oils', pick: 'Choose your 3', instead: 'instead of', anyof: 'Mix and match', either: 'All perfumes or all oils', set: 'Set', offers: 'Offers', offer: (p, v) => `Pick any 3 for ${p} and save ${v}. The discount comes off automatically.`, saved: v => `You save ${v} with your set offer.`, nudge: (n, v) => `Add 1 more to save ${v}: ${n}`, setalt: 'the bottles in this set', show: n => n === 1 ? 'Show 1 perfume' : `Show ${n} perfumes`, duo: 'Mini set', box: 'Box set', oil: 'Mini oil', none: 'No perfumes match these filters here.', sort: 'Sort perfumes', cat: 'Sort by category', low: 'Price: low to high', high: 'Price: high to low', mini: 'Mini perfume', save: v => `Save ${v}`, pic: 'bottle and fragrance notes', wa: 'on WhatsApp', note: 'Independent reseller of IBRAQ perfumes. This is not the official IBRAQ store.', line: 'A golden IBRAQ perfume bottle in warm light', comma: ', ', or: ' or '},
+    ar: {slogan: ['عطرٌ', 'يسكن الذاكرة'], contact: 'تواصل معنا', up: 'العودة إلى الأعلى', original: 'جميع العطور أصلية', menu: 'القائمة', add: 'أضف', yours: 'طلبك', products: 'المنتجات', quantity: 'الكمية', unit: 'مل', sum: 'المجموع', clear: 'إفراغ الطلب', ship: 'إضافة التوصيل', details: 'بيانات التوصيل', name: 'الاسم', phone: 'رقم الهاتف', address: 'العنوان', hint: 'المدينة، الشارع، المبنى، الطابق', oops: 'يرجى إدخال الاسم ورقم الهاتف والعنوان.', oopsphone: 'يرجى التأكد من رقم الهاتف.', fee: 'التوصيل', no: 'لا', more: 'زيادة', less: 'إنقاص', count: n => 'العدد: ' + n, seeit: 'عرض الطلب', hideit: 'إخفاء الطلب', order: 'اطلب الآن', item: 'رقم', all: 'الكل', allTitle: 'جميع العطور', from: 'من ', cats: 'المجموعات', size: 'حجم العطر', filter: 'تصفية', scent: 'الرائحة', forWho: 'لمن؟', sweet: 'حلو', woody: 'خشبي', floral: 'زهري', fresh: 'منعش', oud: 'عود', musk: 'مسك', him: 'له', her: 'لها', both: 'للجنسين', tip: 'اقتراحاتنا حسب الرائحة، ويمكن للجميع استخدام أي عطر.', reset: 'إزالة التصفية', sets: 'أطقم من 3 عطور', addset: 'أضف الطقم', perfumes: 'أضف العطور', oils: 'أضف الزيوت', pick: 'اختر 3 عطور', instead: 'بدلاً من', anyof: 'اختر ما تحب', either: 'عطور أو زيوت', set: 'طقم', offers: 'العروض', offer: (p, v) => `اختر أي 3 بسعر ${p} ووفّر ${v}. يُحسب الخصم تلقائياً.`, saved: v => `وفّرت ${v} مع عرض الطقم.`, nudge: (n, v) => `أضف عطراً واحداً لتوفّر ${v}: ${n}`, setalt: 'صورة عطور الطقم', show: n => `عرض العطور (${n})`, duo: 'طقم صغير', box: 'علبة عطور', oil: 'زيت حجم صغير', none: 'لا توجد عطور تطابق هذه التصفية هنا.', sort: 'ترتيب حسب', cat: 'حسب المجموعة', low: 'السعر: الأقل أولاً', high: 'السعر: الأعلى أولاً', mini: 'عطر حجم صغير', save: v => `وفّر ${v}`, pic: 'صورة العطر ومكوناته', wa: 'عبر واتساب', note: 'بائع مستقل لعطور إبراق. هذا ليس متجر إبراق الرسمي.', line: 'زجاجة عطر إبراق ذهبية في ضوء دافئ', comma: '، ', or: ' أو '}
   };
   const $ = id => document.getElementById(id);
   let n = 0, cat = 'all', size = 'all', scent = 'all', forWho = 'all', lang = 'en';
@@ -591,7 +595,7 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     for (const b of $('lang').children) b.setAttribute('aria-pressed', b.dataset.l === l);
-    $('originalword').textContent = w('original'); $('intro').textContent = w('intro'); $('slogan').innerHTML = w('slogan').map(x => `<span>${x}</span>`).join(' '); fitName(); $('menuword').textContent = w('menu'); $('note').textContent = w('note'); $('upword').textContent = w('up'); $('contactword').textContent = w('contact'); $('rise').setAttribute('aria-label', w('up'));
+    $('originalword').textContent = w('original'); $('slogan').innerHTML = w('slogan').map(x => `<span>${x}</span>`).join(' '); fitName(); $('menuword').textContent = w('menu'); $('note').textContent = w('note'); $('upword').textContent = w('up'); $('contactword').textContent = w('contact'); $('rise').setAttribute('aria-label', w('up'));
     document.querySelector('.line').alt = w('line');
     $('cats').setAttribute('aria-label', w('cats')); $('sort').setAttribute('aria-label', w('sort'));
     for (const o of $('sort').options) o.textContent = w(o.value);
@@ -599,7 +603,7 @@ footer p{margin:0 auto;max-width:36em;color:#ddd5ec;font-size:15px}
     $('in').innerHTML = groups.map(g => `<details name="cat"><summary>${groupOf(g)}<i>${g[2].length}</i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg></summary><div>${items.filter(i => i.g === g[0]).map(i => `<a href="#${i.file}"><i>${i.no}</i><b>${nameOf(i)}<small>${kindOf(i)}</small></b><i>${i.two ? w('from') : ''}${usd(i.low)}</i></a>`).join('')}</div></details>`).join('') + `<details name="cat"><summary>${w('sets')}<i>${sets.length}</i><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg></summary><div>${sets.map(d => `<a href="#set-${d.id}"><i>${d.no}</i><b>${setName(d)}</b><i>${usd(d.price)}</i></a>`).join('')}</div></details>`;
     draw();
   };
-  $('lang').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.l !== lang) { setLang(b.dataset.l); try { localStorage.setItem('ibraq-lang', lang); } catch {} } };
+  $('lang').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.l !== lang) { setLang(b.dataset.l); $('lang').querySelector('[aria-pressed=false]').focus({preventScroll: true}); try { localStorage.setItem('ibraq-lang', lang); } catch {} } };
   $('cats').onclick = e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; if (cat === 'sets') resetFilters(); draw(); top(); centre(b); } };
   $('list').addEventListener('click', change);
   const ask = on => { asking = on; if (on) $('see').setAttribute('aria-expanded', false); showOrder(); };

@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const S=process.argv[2];
 (async()=>{const b=await chromium.launch();await Promise.all([[390,844],[720,900],[1280,900]].flatMap(v=>['en','ar'].map(l=>[...v,l])).map(async([w,h,l])=>{const p=await b.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});p.on('pageerror',e=>console.log('ERR',e.message));
-await p.goto(`file://${S}/cat/index.html`);await p.click(`#lang [data-l=${l}]`);await p.waitForTimeout(500);
+await p.goto(`file://${S}/cat/index.html`);if (await p.isVisible(`#lang [data-l=${l}]`)) await p.click(`#lang [data-l=${l}]`);await p.waitForTimeout(500);
 await p.click('#menu>summary');await p.waitForTimeout(200);const vis=await p.locator('#in a:visible').count(),cats=await p.locator('#in summary').allInnerTexts();await p.screenshot({path:`${S}/ar/k${w}${l}1.png`});
 let bad=[],seen=0;const n=await p.locator('#in details').count();
 for(let g=0;g<n;g++){if(!await p.evaluate(()=>document.getElementById('menu').open))await p.click('#menu>summary');

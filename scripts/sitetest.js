@@ -17,7 +17,7 @@ const root = process.argv[2];
     const ok = (n, c) => { if (!c) console.log('FAIL', w, l, n); };
     const txt = async () => new URL(await p.getAttribute('#send', 'href')).searchParams.get('text');
     await p.goto(base);
-    await p.click(`#lang [data-l=${l}]`);
+    if (await p.isVisible(`#lang [data-l=${l}]`)) await p.click(`#lang [data-l=${l}]`);
     const pics = await p.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map(i => i.decode())); return document.images.length; });
     ok('pics', pics === 51);
     await p.click('.add[data-k="mexican-tobacco|100"]');
