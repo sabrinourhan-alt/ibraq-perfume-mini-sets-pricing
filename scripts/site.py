@@ -30,5 +30,5 @@ sub('<link rel="artifact-thumbnail" href="img/share.jpg">',f'''<meta name="descr
 s,n=re.subn(r"  // claude\.ai shows this whole link.*\n  const wordsFor = .*\n","  const wordsFor = () => words[lang];\n",s); assert n==1
 assert 'claude' not in s.lower(), re.findall(r'.{30}claude.{30}',s,re.I)
 open(o+'index.html','w').write(s)
-shutil.make_archive('site/ibraqbynourhan','zip','site','ibraqbynourhan')
+shutil.make_archive('site/ibraqbynourhan','zip','site/ibraqbynourhan')  # index.html must be at the top of the zip for Netlify
 print('files',sum(len(f) for _,_,f in os.walk(o)),'zip MB',round(os.path.getsize('site/ibraqbynourhan.zip')/1e6,1))
