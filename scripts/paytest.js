@@ -1,4 +1,4 @@
-// node paytest.js <repo folder> [screenshot folder]: choosing cash or Whish, and what the WhatsApp message says about it.
+// node paytest.js <repo folder> [screenshot folder]: choosing cash, Whish or card, and what the WhatsApp message says about it.
 const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), [, , S, shots] = process.argv;
 (async () => {
   const srv = http.createServer((q, r) => fs.readFile(path.join(S, 'cat', decodeURIComponent(q.url.split('?')[0])), (e, d) => { r.writeHead(e ? 404 : 200, {'content-type': q.url.includes('.html') ? 'text/html; charset=utf-8' : q.url.includes('.webp') ? 'image/webp' : 'image/jpeg'}); r.end(d); }));
@@ -23,6 +23,7 @@ const {chromium} = require('playwright'), http = require('http'), fs = require('
     await p.click('#send'); ok('asks', await p.isVisible('#pay') && await p.isVisible('#payoops') && !await p.isVisible('#who') && await wait(0)); await look('asks'); await shot('ask');
     await p.click('#pay label >> nth=1'); const t = await p.innerText('#payhint'); ok('hint ' + t, t.includes('$49') && t.includes(number)); await look('whish'); await shot('whish');
     ok('whish in the message', (await txt()).endsWith(`*Payment:* Whish, ${number}\n*Delivery:* No\n*Total:* $49`));
+    await p.click('#pay label >> nth=2'); const c = await p.innerText('#payhint'); ok('card hint ' + c, c.includes('$49') && !c.includes('961')); await look('card'); await shot('card'); ok('card in the message', (await txt()).includes('*Payment:* Card, please send me the payment link\n*Delivery:* No\n*Total:* $49')); await p.waitForTimeout(200); await p.reload(); ok('card remembered', (await txt()).includes('*Payment:* Card')); await grow(); await p.click('#see'); await p.click('#pay label >> nth=1'); await p.click('#see');
     await p.click('#send'); ok('sends', await wait(1)); ok('number arrives whole', new URL(opened[0]).searchParams.get('text').includes(number));
     await p.mouse.click(3, 112); ok('closes', !await p.isVisible('#pay'));
     await p.click('#ship'); ok('with the details', await p.isVisible('#who') && await p.isVisible('#pay')); ok('sum follows', (await p.innerText('#payhint')).includes('$53')); await look('form'); await shot('form');
