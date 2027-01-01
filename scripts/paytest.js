@@ -20,13 +20,14 @@ const {chromium} = require('playwright'), http = require('http'), fs = require('
     const wait = async n => { for (let k = 0; k < 30 && opened.length < n; k++) await p.waitForTimeout(100); await p.waitForTimeout(200); return opened.length === n; };
     await p.goto(`http://localhost:${srv.address().port}/index.html#${l}`); await p.click('.add[data-k="full-moon|150"]'); await grow();
     ok('bar stays small', !await p.isVisible('#pay')); ok('not in the message yet', !(await txt()).includes('Payment'));
-    await p.click('#send'); ok('asks', await p.isVisible('#pay') && await p.isVisible('#payoops') && !await p.isVisible('#who') && await wait(0)); await look('asks'); await shot('ask');
+    await p.click('#send'); ok('no red at first', await p.isVisible('#pay') && await p.isVisible('#pname') && !await p.isVisible('#payoops') && !await p.isVisible('#oops') && await wait(0)); await shot('first'); await p.click('#send'); ok('asks', await p.isVisible('#pay') && await p.isVisible('#payoops') && await p.isVisible('#pname') && !await p.isVisible('#pphone') && await wait(0)); await look('asks'); await shot('ask');
+    await p.fill('#pname', 'Sara'); ok('name alone', (await txt()).startsWith('*Name:* Sara\n\n*Products*') && !await p.isVisible('#oops')); await p.press('#pname', 'Enter'); ok('enter goes to payment', await p.evaluate(() => document.activeElement.name === 'pay'));
     await p.click('#pay label >> nth=1'); const t = await p.innerText('#payhint'); ok('hint ' + t, t.includes('$49') && t.includes(number)); await look('whish'); await shot('whish');
     ok('whish in the message', (await txt()).endsWith(`*Payment:* Whish, ${number}\n*Delivery:* No\n*Total:* $49`));
     await p.click('#pay label >> nth=2'); const c = await p.innerText('#payhint'); ok('card hint ' + c, c.includes('$49') && !c.includes('961')); await look('card'); await shot('card'); ok('card in the message', (await txt()).includes('*Payment:* Card, please send me the payment link\n*Delivery:* No\n*Total:* $49')); await p.waitForTimeout(200); await p.reload(); ok('card remembered', (await txt()).includes('*Payment:* Card')); await grow(); await p.click('#see'); await p.click('#pay label >> nth=1'); await p.click('#see');
     await p.click('#send'); ok('sends', await wait(1)); ok('number arrives whole', new URL(opened[0]).searchParams.get('text').includes(number));
     await p.mouse.click(3, 112); ok('closes', !await p.isVisible('#pay'));
-    await p.click('#ship'); ok('with the details', await p.isVisible('#who') && await p.isVisible('#pay')); ok('sum follows', (await p.innerText('#payhint')).includes('$53')); await look('form'); await shot('form');
+    await p.click('#ship'); ok('with the details', await p.isVisible('#paddress') && await p.isVisible('#pay')); ok('sum follows', (await p.innerText('#payhint')).includes('$53')); await look('form'); await shot('form');
     await p.fill('#pname', 'Sara'); await p.fill('#pphone', '03 123 456'); await p.fill('#paddress', 'Beirut');
     await p.click('#pay label >> nth=0'); ok('no hint for cash', !await p.isVisible('#payhint')); ok('cash on delivery', (await txt()).endsWith('*Payment:* Cash on delivery\n*Delivery:* $4\n*Total:* $53'));
     await p.click('#send'); ok('sends again', await wait(2));
@@ -34,7 +35,7 @@ const {chromium} = require('playwright'), http = require('http'), fs = require('
     await p.click('#ship'); ok('cash without delivery', (await txt()).includes('*Payment:* Cash\n'));
     await p.reload(); ok('remembered', (await txt()).includes('*Payment:* Cash\n') && !await p.isVisible('#pay')); await p.click('#send'); ok('straight to WhatsApp', await wait(3));
     await p.click('#see'); await p.click('#clear'); await p.click('.add[data-k="full-moon|150"]'); ok('forgotten after clearing', !(await txt()).includes('Payment'));
-    await p.click('#send'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(100); ok('keyboard', (await txt()).includes('*Payment:*'));
+    await p.click('#send'); ok('name asked again', await p.evaluate(() => document.activeElement.id === 'pname' && !document.activeElement.value)); await p.keyboard.type('Sara'); await p.keyboard.press('Enter'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(100); ok('keyboard', (await txt()).includes('*Payment:*'));
     ok('undefined', !/undefined|NaN/.test(await p.innerText('body')));
     console.log(w, l, z > 1 ? 'large text' : '', bad.length ? 'FAIL ' + bad.slice(0, 6).join(' | ') : 'ok'); await ctx.close();
   }));
