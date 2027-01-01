@@ -11,6 +11,7 @@ The IBRAQ By Nourhan catalogue, in English and Arabic: 45 items (perfumes and bo
 | `ar/items.json` | The list of perfumes, with the Arabic names and notes. |
 | `posters/` | The original poster designs that the pictures are made from. |
 | `old-posters/` | The first posters, kept for reference. The catalogue does not use them. |
+| `logo/` | The logo design and the WhatsApp profile picture made from it. |
 | `scripts/` | The tools that make the pictures, build the Netlify copy and test the page. |
 
 ## Changing a price
@@ -24,7 +25,7 @@ Prices are in two places, and both must match:
 
 ## Commands
 
-Run these from this folder. They need Node with Playwright, and Python with Pillow for `sheet39.py`.
+Run these from this folder. They need Node with Playwright, and Python with Pillow for `logo.py` and `sheet39.py`.
 
 ```sh
 python3 scripts/site.py                                      # Netlify copy: site/ibraqbynourhan.zip
@@ -33,7 +34,7 @@ node scripts/tiles.js "$PWD"                                          # small pi
 node scripts/setpics.js "$PWD" "$PWD/posters"                            # catalogue pictures of the sets
 for i in 0 1 2; do node scripts/postpics.js "$PWD" "$PWD/posters" $i en; done  # posting pictures (en or ar)
 node scripts/postsets.js "$PWD" "$PWD/posters"                           # posting pictures of the sets
-node scripts/sharepic.js "$PWD"                                      # picture shown when the link is shared
+python3 scripts/logo.py                                      # from logo/logo.png: lettering, link picture, WhatsApp profile picture
 python3 scripts/packpost.py                                  # zips of the posting pictures
 ```
 

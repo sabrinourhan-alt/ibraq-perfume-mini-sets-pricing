@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Perfume catalogue for IBRAQ By Nourhan with forty-five numbered perfumes and body mists showing bottles, notes, sizes and prices, plus discounted sets of three. Shoppers pick a category from the menu, filter by scent, for him or her, and size, sort by price, add several perfumes to one order with a running total and optional delivery to their address, then tap Order now to send it on WhatsApp. A switch changes the whole catalogue, pictures included, between English and Arabic. White page with a deep plum header and a slogan beside a golden bottle. Also a shop, price list or product catalog.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Pinyon+Script&family=Gulzar&family=Figtree:wght@400;500;600;700&family=El+Messiri:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--plum:#2a2140;--gold:#e8bd6d;--green:#25d366;--ink:#2a2140;--soft:#5a5070}
+:root{color-scheme:light;--plum:#2c1836;--gold:#e8bd6d;--green:#25d366;--ink:#2a2140;--soft:#5a5070}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -25,8 +25,9 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
 
 <style>
-header{background:var(--plum);color:#fff;text-align:center;position:relative;padding:44px 0 14px}
-@media(min-width:720px){header{padding:30px 0 20px}}
+header{background:var(--plum);color:#fff;text-align:center;position:relative;padding:20px 0 14px}
+#logo{display:block;width:min(100vw - 148px,230px);height:auto;margin:auto}
+@media(min-width:720px){header{padding:26px 0 18px}#logo{width:clamp(260px,26vw,330px)}}
 header h1{font-size:clamp(27px,8.2vw,76px);white-space:nowrap}
 header #original{margin-top:8px;display:flex;justify-content:center;align-items:center;gap:8px;color:var(--gold);font-weight:500;font-size:14px;white-space:nowrap}
 #original::before,#original::after{content:'';flex:0 1 26px;height:1px;background:#e8bd6d80}
@@ -120,7 +121,7 @@ nav .w{grid-template-columns:auto minmax(0,1fr);padding-block:2px 0}
 </style>
 <header>
 <div class="w">
-<h1>IBRAQ By Nourhan</h1>
+<h1><img id="logo" src="img/logo.webp" width="767" height="244" alt="IBRAQ By Nourhan"></h1>
 <p id="original"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.3 10.3l2.6 2.6 4.8-5.4"/></svg><span id="originalword">All perfumes are original</span></p>
 <div id="lang" role="group" aria-label="Language / اللغة"><button type="button" lang="en" data-l="en" aria-pressed="true">English</button><button type="button" lang="ar" data-l="ar" aria-pressed="false">العربية</button></div>
 </div>
@@ -677,9 +678,10 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
   document.addEventListener('click', e => { if (!e.composedPath().includes($('filter'))) $('filter').open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('filter').open) { $('filter').open = false; $('filter').firstElementChild.focus(); } });
   $('list').addEventListener('click', e => { if (e.target.closest('#none button')) { resetFilters(); draw(); top(); $('filter').firstElementChild.focus({preventScroll: true}); } });
-  // Phones set to larger text enlarge the name and slogan too, so they are made to fit the screen.
+  // Phones set to larger text enlarge the language button and slogan too, so the logo and slogan are made to fit the screen.
   function fitName() {
-    for (const h of [document.querySelector('header h1'), $('slogan')]) {
+    $('logo').style.maxWidth = innerWidth < 720 ? innerWidth - 2 * ($('lang').offsetWidth - 2) + 'px' : '';
+    for (const h of [$('slogan')]) {
       h.style.fontSize = '';
       for (let n = 0; n < 4 && h.scrollWidth > h.clientWidth; n++) h.style.fontSize = parseFloat(h.style.fontSize || getComputedStyle(h).fontSize) * h.clientWidth / h.scrollWidth * .95 + 'px';
     }
