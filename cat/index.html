@@ -192,20 +192,29 @@ html[lang=ar] .num::before{content:'رقم ';font:500 14px 'IBM Plex Sans Arabic
 .add:focus-visible,.step button:focus-visible,#bar :focus-visible{outline:3px solid #7a5cc0;outline-offset:2px}
 #bar{position:fixed;inset:auto 0 0;z-index:30;background:#fff;border-top:1px solid #cfc7dd;box-shadow:0 -8px 28px #2a214026}
 #bar[hidden],#lines[hidden]{display:none}
-#bar .w{padding-block:10px}
+#bar .w{padding-block:10px 0}
 #sum{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #see{display:flex;flex:1 1 0;min-width:0;align-items:center;gap:10px;min-height:48px;padding:0 4px;border:0;border-radius:8px;background:none;color:var(--ink);font:600 17px/1.25 Figtree,'IBM Plex Sans Arabic',sans-serif;text-align:start;cursor:pointer}
 #see small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
-#see svg{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
-#see[aria-expanded=true] svg{transform:rotate(180deg)}
+@media(max-width:350px){#bar .wa{padding-inline:12px;gap:7px}}
+#see small{white-space:nowrap}
+#bag{position:relative;flex:none;width:36px}
+#bag svg{display:block;width:30px;height:30px;stroke:currentColor;stroke-width:1.7}
+#bag b{position:absolute;top:-7px;inset-inline-end:-4px;min-width:21px;padding:0 5px;border-radius:11px;background:var(--gold);font-size:13px;line-height:21px;text-align:center}
+#act{display:flex;flex:1 0 100%;min-width:0;align-items:center;justify-content:space-between;gap:12px;position:sticky;bottom:0;z-index:1;padding:6px 0 10px;background:#fff}
 #bar .wa{min-height:48px;padding:6px 18px;font-size:17px;white-space:nowrap}
 #bar .wa svg{width:22px;height:22px}
-#lines{max-width:640px;max-height:55vh;overflow-y:auto;padding:4px 2px}
+#lines{max-width:640px;padding:0 2px}
 #lines h2{font-size:25px;margin:6px 0}
 #lines ul{list-style:none;margin:0;padding:0}
-#lines li{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #e4dfec;line-height:1.25;font-weight:600;font-size:16px}
+#lines li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:8px 0;border-top:1px solid #e4dfec;line-height:1.25;font-weight:600;font-size:16px}
 #lines li small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
-#lines li>bdi{text-align:end}
+#lines li>bdi{grid-area:1/3;text-align:end;padding-bottom:2px}
+#lines img{display:block;grid-area:1/1/3;width:54px;height:60px;object-fit:cover;border-radius:8px}
+#lines img+span{grid-area:1/2/3}
+#lines .step{grid-area:2/3}
+#lines .plain>span{grid-column:1/3}
+@media(min-width:620px){#lines li{grid-template-columns:54px minmax(0,1fr) auto 52px}#lines li>bdi{grid-area:1/4;padding:0}#lines .step{grid-area:1/3}#lines img{grid-area:1/1}#lines img+span{grid-area:1/2}#lines .plain>span{grid-column:1/4}}
 #clear{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:500 15px Figtree,'IBM Plex Sans Arabic',sans-serif;text-decoration:underline;cursor:pointer}
 #shiprow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 0 100%}
 #ship{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-weight:600;font-size:16px;cursor:pointer}
@@ -213,9 +222,8 @@ html[lang=ar] .num::before{content:'رقم ';font:500 14px 'IBM Plex Sans Arabic
 #sum{flex-wrap:wrap;row-gap:4px}
 #send{flex:none}
 body.has{padding-bottom:max(160px,calc(var(--bar,0px) + 8px))}
-#edit{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:500 15px Figtree,'IBM Plex Sans Arabic',sans-serif;text-decoration:underline;cursor:pointer}
 #who{display:grid;gap:8px;flex:1 0 100%;padding:2px 4px 8px}
-#who[hidden],#who label[hidden],#edit[hidden],#oops[hidden]{display:none}
+#who[hidden],#who label[hidden],#shiprow[hidden],#oops[hidden]{display:none}
 #who label:not([hidden]){display:block;font-weight:600;font-size:15px}
 #who input{display:block;width:100%;min-height:46px;margin-top:3px;padding:8px 12px;border:1px solid #9d93b3;border-radius:10px;background:#fff;color:var(--ink);font:400 16px Figtree,'IBM Plex Sans Arabic',sans-serif}
 #who input::placeholder{color:#6f6782}
@@ -232,8 +240,8 @@ body.has{padding-bottom:max(160px,calc(var(--bar,0px) + 8px))}
 #pay bdi{white-space:nowrap;font-weight:600}
 #payhint bdi:last-child{user-select:all}
 #payoops{color:#b3261e;font-weight:600}
-#bar{max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain}
-@media(min-width:620px){#who{grid-template-columns:1fr 1fr 2fr;align-items:end}#oops{grid-column:1/-1}#shiprow{flex:0 0 auto;order:1;margin-inline-start:auto}#send{order:2}body.has{padding-bottom:max(112px,calc(var(--bar,0px) + 8px))}}
+#bar{max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;scroll-padding-bottom:84px}
+@media(min-width:620px){#who{grid-template-columns:1fr 1fr 2fr;align-items:end}#oops{grid-column:1/-1}body.has{padding-bottom:max(112px,calc(var(--bar,0px) + 8px))}}
 </style>
 <main class="w" id="list"></main>
 
@@ -308,7 +316,7 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
 <dialog id="look"><button type="button" id="shut"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 3.5l11 11M14.5 3.5l-11 11"/></svg></button><div id="full"></div></dialog>
 <div id="bar" role="region" aria-label="Your order" hidden><div class="w">
 <div id="lines" hidden></div>
-<div id="sum"><p id="goal" role="status"><span id="goalword"></span><i aria-hidden="true"></i></p><p id="nudge" role="status" hidden></p><div id="shiprow"><label id="ship"><input type="checkbox" id="delivery"><span id="shipword">Add delivery (+$4)</span></label><button type="button" id="edit" aria-controls="who" hidden>Delivery details</button></div>
+<div id="sum"><p id="goal" role="status"><span id="goalword"></span><i aria-hidden="true"></i></p><p id="nudge" role="status" hidden></p><div id="shiprow" hidden><label id="ship"><input type="checkbox" id="delivery"><span id="shipword">Add delivery (+$4)</span></label></div>
 <div id="who" role="group" aria-label="Delivery details" hidden>
 <label><span id="lname">Name</span><input id="pname" autocomplete="name" maxlength="80" aria-describedby="oops"></label>
 <label><span id="lphone">Phone number</span><input id="pphone" type="tel" dir="auto" autocomplete="tel" maxlength="25" aria-describedby="oops"></label>
@@ -316,8 +324,8 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
 <p id="oops" role="alert" hidden></p></div>
 <div id="pay" role="radiogroup" aria-labelledby="payask" aria-describedby="payoops" hidden><b id="payask">How would you like to pay?</b>
 <label><input type="radio" name="pay" value="cash"><span id="paycash">Cash</span></label><label><input type="radio" name="pay" value="whish"><span id="paywhish">Whish</span></label><label><input type="radio" name="pay" value="card"><span id="paycard">Card</span></label>
-<p id="payhint" role="status" hidden></p><p id="payoops" role="alert" hidden></p></div><button type="button" id="see" aria-expanded="false" aria-controls="lines"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 11l5-5 5 5"/></svg><span id="count" aria-live="polite"></span></button>
-<a class="wa" id="send" href="https://wa.me/9613001964" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span id="sendword">Order now</span></a></div>
+<p id="payhint" role="status" hidden></p><p id="payoops" role="alert" hidden></p></div><div id="act"><button type="button" id="see" aria-expanded="false" aria-controls="lines"><span id="bag" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><b id="many"></b></span><span id="count" aria-live="polite"></span></button>
+<a class="wa" id="send" href="https://wa.me/9613001964" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span id="sendword">Order now</span></a></div></div>
 </div></div>
 
 <script>
@@ -519,7 +527,7 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
   // Delivery is free once the perfumes, after any set discount, come to freeFrom dollars.
   const deliveryFee = 4, freeFrom = 70;
   const feeFor = goods => goods >= freeFrom ? 0 : deliveryFee;
-  let order = {}, delivery = false, asking = false, checked = false, pay = '', payMissed = false;
+  let order = {}, delivery = false, open = false, listed = '', checked = false, pay = '', payMissed = false;
   // Delivery details stay on the shopper's own device and travel only in the WhatsApp message.
   const fields = ['name', 'phone', 'address'], person = {name: '', phone: '', address: ''};
   try { const old = JSON.parse(localStorage.getItem('ibraq-person')) || {}; for (const f of fields) if (typeof old[f] === 'string') person[f] = old[f]; } catch {}
@@ -597,29 +605,31 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
     ].join('\n\n');
   };
   const showOrder = () => {
-    const ls = lines(), deal = offersFor(order), goods = ls.reduce((t, l) => t + l.cost, 0) - deal.off, fee = feeFor(goods), total = goods + (delivery ? fee : 0), left = freeFrom - goods, near = nearly(deal.off), open = $('see').getAttribute('aria-expanded') === 'true' && ls.length > 0;
+    const ls = lines(), deal = offersFor(order), goods = ls.reduce((t, l) => t + l.cost, 0) - deal.off, fee = feeFor(goods), total = goods + (delivery ? fee : 0), left = freeFrom - goods, near = nearly(deal.off); open = open && ls.length > 0;
     $('bar').hidden = !ls.length; document.body.classList.toggle('has', ls.length > 0);
     $('bar').setAttribute('aria-label', w('yours')); $('sendword').textContent = w('order');
-    $('who').hidden = !asking; for (const f of ['phone', 'address']) $('p' + f).parentElement.hidden = !delivery; $('edit').hidden = !delivery || asking; $('edit').textContent = w('details'); $('who').setAttribute('aria-label', w(delivery ? 'details' : 'name'));
+    $('who').hidden = $('shiprow').hidden = !open; for (const f of ['phone', 'address']) $('p' + f).parentElement.hidden = !delivery; $('who').setAttribute('aria-label', w(delivery ? 'details' : 'name'));
     const bad = checked ? wrong() : [];
     for (const f of fields) { const box = $('p' + f); $('l' + f).textContent = w(f); if (box.value !== person[f]) box.value = person[f]; box.setAttribute('aria-invalid', bad.includes(f)); }
     $('paddress').placeholder = w('hint');
     const say = !bad.length ? '' : bad.length === 1 && bad[0] === 'phone' && person.phone.trim() ? w('oopsphone') : w(delivery ? 'oops' : 'oopsname');
     $('oops').hidden = !say; if ($('oops').textContent !== say) $('oops').textContent = say;
-    $('pay').hidden = !asking && !open; $('payask').textContent = w('payask'); $('paycash').textContent = w(delivery ? 'cod' : 'cash'); $('paywhish').textContent = w('whish'); $('paycard').textContent = w('card');
+    $('pay').hidden = !open; $('payask').textContent = w('payask'); $('paycash').textContent = w(delivery ? 'cod' : 'cash'); $('paywhish').textContent = w('whish'); $('paycard').textContent = w('card');
     for (const r of $('pay').querySelectorAll('input')) r.checked = r.value === pay;
     const how = pay === 'whish' ? w('whishhint')(usd(total), `<bdi dir="ltr">${whish}</bdi>`) : pay === 'card' ? w('cardhint')(usd(total)) : ''; $('payhint').hidden = !how; if ($('payhint').innerHTML !== how) $('payhint').innerHTML = how;
     $('payoops').hidden = !(payMissed && !pay); $('payoops').textContent = payMissed && !pay ? w('payoops') : '';
     $('delivery').checked = delivery; $('shipword').innerHTML = `${w('ship')} (${fee ? `<bdi dir="ltr">+$${fee}</bdi>` : w('free').toLowerCase()})`;
     const aim = left <= 0 ? w('got') : w(left <= 20 ? 'almost' : 'reach')(usd(left));
-    $('goal').hidden = asking; if ($('goalword').innerHTML !== aim) $('goalword').innerHTML = aim;
+    if ($('goalword').innerHTML !== aim) $('goalword').innerHTML = aim;
     $('goal').style.setProperty('--done', Math.min(1, goods / freeFrom)); $('goal').classList.toggle('got', left <= 0);
     $('send').href = `https://wa.me/${phone}?text=${encodeURIComponent(message(ls, total, deal, fee))}`;
     const tip = near ? w('nudge')(whole(setName(near[0])), usd(near[1])) : deal.off ? w('saved')(usd(deal.off)) : '';
-    $('nudge').hidden = !tip || asking; if ($('nudge').innerHTML !== tip) $('nudge').innerHTML = tip;
+    $('nudge').hidden = !tip; if ($('nudge').innerHTML !== tip) $('nudge').innerHTML = tip;
     $('see').setAttribute('aria-expanded', open); $('lines').hidden = !open;
-    $('count').innerHTML = `${w('count')(ls.reduce((t, l) => t + l.q, 0))}${w('comma')}${usd(total)}<small>${w(open ? 'hideit' : 'seeit')}</small>`;
-    $('lines').innerHTML = `<h2>${w('yours')}</h2><ul>${ls.map(l => `<li><span>${nameOf(l.i)}<small>${w('item')} ${l.i.no}${w('comma')}${sizeWord(l.z)}</small></span>${stepper(l.k, nameOf(l.i) + ' ' + sizeWord(l.z))}${usd(l.cost)}</li>`).join('')}${deal.used.map(([d, n]) => `<li><span>${setName(d)}${n > 1 ? ' × ' + n : ''}</span><span></span><bdi dir="ltr">−$${d.save * n}</bdi></li>`).join('')}${delivery ? `<li><span>${w('fee')}</span><span></span>${fee ? usd(fee) : `<bdi>${w('free')}</bdi>`}</li>` : ''}</ul><button type="button" id="clear">${w('clear')}</button>`;
+    const many = ls.reduce((t, l) => t + l.q, 0); $('many').textContent = many;
+    $('count').innerHTML = `<span class="sr">${w('count')(many)}${w('comma')}</span>${usd(total)}<small>${w(open ? 'hideit' : 'seeit')}</small>`;
+    const list = `<h2 tabindex="-1">${w('yours')}</h2><ul>${ls.map(l => `<li><img src="img/tile/${l.i.file}.jpg" width="54" height="60" alt=""><span>${nameOf(l.i)}<small>${w('item')} ${l.i.no}${w('comma')}${sizeWord(l.z)}</small></span>${stepper(l.k, nameOf(l.i) + ' ' + sizeWord(l.z))}${usd(l.cost)}</li>`).join('')}${deal.used.map(([d, n]) => `<li class="plain"><span>${setName(d)}${n > 1 ? ' × ' + n : ''}</span><bdi dir="ltr">−$${d.save * n}</bdi></li>`).join('')}${delivery ? `<li class="plain"><span>${w('fee')}</span>${fee ? usd(fee) : `<bdi>${w('free')}</bdi>`}</li>` : ''}</ul><button type="button" id="clear">${w('clear')}</button>`;
+    if (list !== listed) $('lines').innerHTML = listed = list;
   };
   const save = () => { try { localStorage.setItem('ibraq-order', JSON.stringify(order)); localStorage.setItem('ibraq-delivery', delivery ? 'yes' : 'no'); localStorage.setItem('ibraq-person', JSON.stringify(person)); localStorage.setItem('ibraq-pay', pay); } catch {} };
   const refresh = () => { for (const b of document.querySelectorAll('.buy[data-f]')) b.innerHTML = buy(items.find(i => i.file === b.dataset.f)); for (const b of document.querySelectorAll('.buy[data-set]')) b.innerHTML = buySet(setOf(b.dataset.set)); };
@@ -699,17 +709,21 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
   $('list').addEventListener('click', e => { const b = e.target.closest('[data-look]'); if (!b) return; const i = items.find(x => x.file === b.dataset.look); $('shut').setAttribute('aria-label', w('shut')); look.setAttribute('aria-label', nameOf(i)); $('full').innerHTML = card(i, 0, true, true); look.showModal(); look.scrollTop = 0; });
   look.addEventListener('click', e => { if (e.target === look || e.target === $('full') || e.target.closest('#shut')) look.close(); else change(e); });
   look.addEventListener('close', () => { $('full').innerHTML = ''; });
-  const ask = on => { asking = on; if (on) $('see').setAttribute('aria-expanded', false); showOrder(); };
-  $('delivery').onchange = () => { delivery = $('delivery').checked; checked = false; save(); ask(delivery && wrong().length > 0); };
-  $('edit').onclick = () => { ask(true); $('pname').focus(); };
+  // The order opens as one panel: the perfumes, delivery, name and payment.
+  const show = on => { open = on; checked = payMissed = false; showOrder(); if (on) $('bar').scrollTop = 0; };
+  $('delivery').onchange = () => { delivery = $('delivery').checked; checked = false; save(); showOrder(); };
   $('who').addEventListener('input', () => { for (const f of fields) person[f] = $('p' + f).value; save(); showOrder(); });
   $('who').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const i = fields.indexOf(e.target.id.slice(1)); (delivery && i < 2 ? $('p' + fields[i + 1]) : pay ? $('send') : $('pay').querySelector('input')).focus(); } });
-  // The first tap opens what is still needed. Red messages come only if it is tapped again with something missing.
-  $('send').addEventListener('click', e => { const bad = wrong(); if (bad.length) { e.preventDefault(); if (asking) { checked = true; payMissed = !pay; } ask(true); $('p' + bad[0]).focus(); } else if (!pay) { e.preventDefault(); if (asking) payMissed = true; ask(true); $('pay').querySelector('input').focus(); } });
+  // The first tap opens the order to check it. The next one sends it, or shows in red what is missing.
+  $('send').addEventListener('click', e => {
+    if (!open) { e.preventDefault(); show(true); $('lines').querySelector('h2').focus({preventScroll: true}); return; }
+    const bad = wrong(); if (!bad.length && pay) return;
+    e.preventDefault(); checked = true; payMissed = !pay; showOrder(); (bad.length ? $('p' + bad[0]) : $('pay').querySelector('input')).focus();
+  });
   $('pay').addEventListener('change', e => { pay = e.target.value; payMissed = false; save(); showOrder(); });
-  document.addEventListener('click', e => { if (asking && !e.composedPath().includes($('bar'))) ask(false); });
-  $('see').onclick = () => { asking = false; $('see').setAttribute('aria-expanded', $('see').getAttribute('aria-expanded') !== 'true'); showOrder(); };
-  $('lines').onclick = e => { if (e.target.id === 'clear') { order = {}; delivery = asking = checked = payMissed = false; pay = ''; for (const f of fields) person[f] = ''; save(); $('see').setAttribute('aria-expanded', false); draw(); } else change(e); };
+  document.addEventListener('click', e => { if (open && !e.composedPath().includes($('bar'))) show(false); });
+  $('see').onclick = () => show(!open);
+  $('lines').onclick = e => { if (e.target.id === 'clear') { order = {}; delivery = open = checked = payMissed = false; pay = ''; for (const f of fields) person[f] = ''; save(); draw(); } else change(e); };
   $('filt').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'apply') { $('filter').open = false; if (cat === 'sets') { cat = 'all'; draw(); } top(); $('filter').firstElementChild.focus({preventScroll: true}); return; }
@@ -736,7 +750,7 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
   addEventListener('resize', fitName);
   // The small arrow shows only while the shopper scrolls back up, well down the page, and makes way for the big one at the bottom.
   let lastY = scrollY, goingUp = false, tall = 0;
-  const float = () => $('rise').classList.toggle('off', !goingUp || scrollY < innerHeight * 1.5 || $('sign').getBoundingClientRect().top < innerHeight - $('bar').offsetHeight);
+  const float = () => $('rise').classList.toggle('off', open || !goingUp || scrollY < innerHeight * 1.5 || $('sign').getBoundingClientRect().top < innerHeight - $('bar').offsetHeight);
   addEventListener('scroll', () => { const d = scrollY - lastY, h = document.documentElement.scrollHeight; if (h !== tall) { tall = h; lastY = scrollY; } else if (Math.abs(d) > 8) { goingUp = d < 0; lastY = scrollY; } float(); }, {passive: true}); addEventListener('resize', float);
   const barSize = new ResizeObserver(() => { document.body.style.setProperty('--bar', $('bar').offsetHeight + 'px'); float(); }); barSize.observe($('bar'));
   $('rise').onclick = $('up').onclick = () => { scrollTo({top: 0}); $('menu').firstElementChild.focus({preventScroll: true}); };

@@ -12,7 +12,7 @@ const {chromium} = require('playwright'), http = require('http'), fs = require('
     const grow = () => z > 1 ? p.evaluate(z => { const a = [...document.querySelectorAll('#bar *')].map(e => [e, parseFloat(getComputedStyle(e).fontSize) * z]); for (const [e, s] of a) if (!e.style.fontSize) e.style.fontSize = s + 'px'; }, z) : 0;
     const shot = async n => { if (shots) { await p.waitForTimeout(150); await p.screenshot({path: `${shots}/p${w}${l}${z > 1 ? z : ''}-${n}.png`}); } };
     const look = async n => { const r = await p.evaluate(() => {
-      const q = e => e.getBoundingClientRect(), bar = q(document.querySelector('#bar')), x = [...document.querySelectorAll('#pay label,#pay b,#pay p,#who label,#shiprow,#see,#send')].map(e => [e.id || e.tagName, q(e), e]).filter(a => a[1].height), o = [];
+      const q = e => e.getBoundingClientRect(), bar = q(document.querySelector('#bar')), x = [...document.querySelectorAll('#lines li>*,#pay label,#pay b,#pay p,#who label,#shiprow')].map(e => [e.id || e.tagName, q(e), e]).filter(a => a[1].height), o = [];
       if (bar.top < 0 || bar.bottom > innerHeight + 1) o.push('bar'); if (document.documentElement.scrollWidth > innerWidth) o.push('wide');
       for (const [n, r, e] of x) { if (r.left < 0 || r.right > innerWidth) o.push(n + ' edge'); if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth) o.push(n + ' cut'); if (e.matches('#pay label') && r.height < 44) o.push('tap'); }
       for (let i = 0; i < x.length; i++) for (const [n, s] of x.slice(i + 1)) { const r = x[i][1]; if (r.left < s.right - 1 && s.left < r.right - 1 && r.top < s.bottom - 1 && s.top < r.bottom - 1) o.push(x[i][0] + ' on ' + n); }
@@ -24,18 +24,18 @@ const {chromium} = require('playwright'), http = require('http'), fs = require('
     await p.fill('#pname', 'Sara'); ok('name alone', (await txt()).startsWith('*Name:* Sara\n\n*Products*') && !await p.isVisible('#oops')); await p.press('#pname', 'Enter'); ok('enter goes to payment', await p.evaluate(() => document.activeElement.name === 'pay'));
     await p.click('#pay label >> nth=1'); const t = await p.innerText('#payhint'); ok('hint ' + t, t.includes('$49') && t.includes(number)); await look('whish'); await shot('whish');
     ok('whish in the message', (await txt()).endsWith(`*Payment:* Whish, ${number}\n*Delivery:* No\n*Total:* $49`));
-    await p.click('#pay label >> nth=2'); const c = await p.innerText('#payhint'); ok('card hint ' + c, c.includes('$49') && !c.includes('961')); await look('card'); await shot('card'); ok('card in the message', (await txt()).includes('*Payment:* Card, please send me the payment link\n*Delivery:* No\n*Total:* $49')); await p.waitForTimeout(200); await p.reload(); ok('card remembered', (await txt()).includes('*Payment:* Card')); await grow(); await p.click('#see'); await p.click('#pay label >> nth=1'); await p.click('#see');
+    await p.click('#pay label >> nth=2'); const c = await p.innerText('#payhint'); ok('card hint ' + c, c.includes('$49') && !c.includes('961')); await look('card'); await shot('card'); ok('card in the message', (await txt()).includes('*Payment:* Card, please send me the payment link\n*Delivery:* No\n*Total:* $49')); await p.waitForTimeout(200); await p.reload(); ok('card remembered', (await txt()).includes('*Payment:* Card')); await grow(); await p.click('#see'); await p.click('#pay label >> nth=1'); await p.click('#see'); await p.click('#send'); ok('always shown before sending', await p.isVisible('#lines') && await wait(0));
     await p.click('#send'); ok('sends', await wait(1)); ok('number arrives whole', new URL(opened[0]).searchParams.get('text').includes(number));
-    await p.mouse.click(3, 112); ok('closes', !await p.isVisible('#pay'));
-    await p.click('#ship'); ok('with the details', await p.isVisible('#paddress') && await p.isVisible('#pay')); ok('sum follows', (await p.innerText('#payhint')).includes('$53')); await look('form'); await shot('form');
+    await p.mouse.click(3, 20); ok('closes', !await p.isVisible('#pay'));
+    await p.click('#see'); await p.click('#ship'); ok('with the details', await p.isVisible('#paddress') && await p.isVisible('#pay')); ok('sum follows', (await p.innerText('#payhint')).includes('$53')); await look('form'); await shot('form');
     await p.fill('#pname', 'Sara'); await p.fill('#pphone', '03 123 456'); await p.fill('#paddress', 'Beirut');
     await p.click('#pay label >> nth=0'); ok('no hint for cash', !await p.isVisible('#payhint')); ok('cash on delivery', (await txt()).endsWith('*Payment:* Cash on delivery\n*Delivery:* $4\n*Total:* $53'));
     await p.click('#send'); ok('sends again', await wait(2));
-    await p.mouse.click(3, 112); await p.click('#see'); ok('can be changed in the list', await p.isVisible('#pay')); await look('list'); await shot('list'); await p.click('#see');
+    await p.mouse.click(3, 20); await p.click('#see'); ok('can be changed in the list', await p.isVisible('#pay')); await look('list'); await shot('list');
     await p.click('#ship'); ok('cash without delivery', (await txt()).includes('*Payment:* Cash\n'));
-    await p.reload(); ok('remembered', (await txt()).includes('*Payment:* Cash\n') && !await p.isVisible('#pay')); await p.click('#send'); ok('straight to WhatsApp', await wait(3));
-    await p.click('#see'); await p.click('#clear'); await p.click('.add[data-k="full-moon|150"]'); ok('forgotten after clearing', !(await txt()).includes('Payment'));
-    await p.click('#send'); ok('name asked again', await p.evaluate(() => document.activeElement.id === 'pname' && !document.activeElement.value)); await p.keyboard.type('Sara'); await p.keyboard.press('Enter'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(100); ok('keyboard', (await txt()).includes('*Payment:*'));
+    await p.reload(); ok('remembered', (await txt()).includes('*Payment:* Cash\n') && !await p.isVisible('#pay')); await p.click('#send'); ok('shows it first', await p.isVisible('#pay') && await wait(2)); await p.click('#send'); ok('then WhatsApp', await wait(3));
+    await p.click('#clear'); await p.click('.add[data-k="full-moon|150"]'); ok('forgotten after clearing', !(await txt()).includes('Payment'));
+    await p.click('#send'); await p.click('#send'); ok('name asked again', await p.evaluate(() => document.activeElement.id === 'pname' && !document.activeElement.value)); await p.keyboard.type('Sara'); await p.keyboard.press('Enter'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(100); ok('keyboard', (await txt()).includes('*Payment:*'));
     ok('undefined', !/undefined|NaN/.test(await p.innerText('body')));
     console.log(w, l, z > 1 ? 'large text' : '', bad.length ? 'FAIL ' + bad.slice(0, 6).join(' | ') : 'ok'); await ctx.close();
   }));

@@ -23,7 +23,7 @@ const root = process.argv[2];
     await p.click('.add[data-k="mexican-tobacco|100"]');
     await p.click('.add[data-k="grey-pearl|50"]');
     ok('no delivery', (await txt()).endsWith('$69'));
-    await p.click('#ship');
+    await p.click('#see'); await p.click('#ship');
     ok('delivery', (await txt()).includes('* $73'));
     if (w === 390) console.log(await txt());
     await p.reload();

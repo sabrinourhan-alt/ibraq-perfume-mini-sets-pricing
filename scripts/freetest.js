@@ -23,16 +23,16 @@ const cases = [
       const free = goods >= 70, t = await txt(), g = await p.innerText('#goalword'), total = goods + (d === 'yes' && !free ? 4 : 0);
       ok(`${name} ${d} total`, t.endsWith(`*Delivery:* ${d === 'no' ? 'No' : free ? 'Free' : '$4'}\n*Total:* $${total}`) && (await p.innerText('#count')).includes('$' + total));
       ok(`${name} says ${g}`, free ? !/\d/.test(g) : g.includes('$' + (70 - goods)));
-      ok(name + ' label', (await p.innerText('#shipword')).includes('$4') === !free);
+      ok(name + ' label', (await p.textContent('#shipword')).includes('$4') === !free);
       const r = await p.evaluate(() => {
         const q = e => document.querySelector(e).getBoundingClientRect(), x = ['#goal', '#nudge', '#shiprow', '#see', '#send'].map(q).filter(r => r.height); scrollTo({top: 1e6, behavior: 'instant'});
-        return {h: Math.round(q('#bar').height), wide: document.documentElement.scrollWidth > innerWidth || x.some(r => r.left < 0 || r.right > innerWidth), hit: x.some((a, i) => x.slice(i + 1).some(c => a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1)), foot: q('#note').bottom <= q('#bar').top};
+        return {h: Math.round(q('#bar').height), wide: document.documentElement.scrollWidth > innerWidth || x.some(r => r.left < 0 || r.right > innerWidth), hit: x.some((a, i) => x.slice(i + 1).some(c => a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1)), foot: q('#up').bottom <= q('#bar').top};
       });
       ok(name + ' layout ' + JSON.stringify(r), !r.wide && !r.hit && r.foot);
       if (d === 'yes') { await p.evaluate(() => scrollTo({top: 900, behavior: 'instant'})); await shot(name); }
       if (name === 'got' && d === 'yes') {
         await p.click('#see'); ok('free in the list', (await p.innerText('#lines')).includes(l === 'en' ? 'Free' : 'مجاني')); await shot('list');
-        await p.click('#see'); await p.click('#ship'); await p.click('#ship'); ok('hidden on the form', !await p.isVisible('#goal'));
+        await p.click('#ship'); await p.click('#ship'); ok('stays in the order', await p.isVisible('#goal') && await p.isVisible('#pname'));
       }
     }
     ok('undefined', !/undefined|NaN/.test(await p.innerText('body')));
