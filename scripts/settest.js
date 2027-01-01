@@ -63,7 +63,7 @@ const [, , root, shots, tag] = process.argv;
     await p.goto(base + '#full-moon'); ok('link', await p.isVisible('#full-moon')); await p.goto(base + '?a#set-her'); ok('set link', await p.isVisible('#set-her'));
     await p.click('.add[data-s="her:0"]'); await p.waitForTimeout(100);
     ok('one row', await p.evaluate(() => { const a = document.querySelector('#see').getBoundingClientRect(), c = document.querySelector('#send').getBoundingClientRect(); return Math.abs((a.top + a.bottom - c.top - c.bottom) / 2) < 3; }));
-    ok('footer clear', await p.evaluate(() => { scrollTo({top: 1e6, behavior: 'instant'}); return document.querySelector('#note').getBoundingClientRect().bottom <= document.querySelector('#bar').getBoundingClientRect().top; }));
+    ok('footer clear', await p.evaluate(() => { scrollTo({top: 1e6, behavior: 'instant'}); return document.querySelector('#up').getBoundingClientRect().bottom <= document.querySelector('#bar').getBoundingClientRect().top; }));
     ok('overflow', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     ok('buttons fit', await p.evaluate(() => [...document.querySelectorAll('.set .buy>*')].every(e => e.scrollWidth <= e.clientWidth + 1)));
     console.log('done', tag, w, l); await p.close();

@@ -238,9 +238,10 @@ body.has{padding-bottom:max(160px,calc(var(--bar,0px) + 8px))}
 <main class="w" id="list"></main>
 
 <style>
-footer{background:var(--plum);color:#fff;margin-top:48px;padding:44px 0;text-align:center}
-footer h2{font-size:clamp(24px,7vw,34px);white-space:nowrap}
-#up{display:inline-grid;justify-items:center;gap:8px;margin-bottom:30px;padding:0 12px;border:0;border-radius:12px;background:none;color:#fff;font:500 16px Figtree,'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+footer{background:var(--plum);color:#fff;margin-top:48px;padding:30px 0 26px;text-align:center}
+#sign{display:block;width:190px;height:auto;margin:auto}
+@media(min-width:720px){#sign{width:260px}}
+#up{display:inline-grid;justify-items:center;gap:8px;margin-top:18px;padding:0 12px;border:0;border-radius:12px;background:none;color:#fff;font:500 16px Figtree,'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
 #up svg{width:54px;height:54px;padding:15px;border:1.5px solid var(--gold);border-radius:50%;stroke:var(--gold);transition:background .2s,stroke .2s}
 #up:hover svg{background:var(--gold);stroke:var(--ink)}
 #rise{position:fixed;z-index:1;inset-inline-start:max(14px,calc((100vw - 1200px)/2 - 62px));bottom:calc(var(--bar,0px) + 14px);display:grid;place-items:center;width:46px;height:46px;padding:0;border:1.5px solid var(--gold);border-radius:50%;background:var(--plum);color:var(--gold);box-shadow:0 4px 14px #2a214040;cursor:pointer;transition:opacity .2s,visibility .2s}
@@ -297,10 +298,10 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
 </style>
 <footer>
 <div class="w">
-<button type="button" id="up"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg><span id="upword">Back to top</span></button><br>
-<h2>IBRAQ By Nourhan</h2>
+<img id="sign" src="img/logo.webp" width="767" height="244" alt="IBRAQ By Nourhan" loading="lazy">
 <a class="wa" href="https://wa.me/9613001964" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span id="contactword">Contact us</span></a>
 <p id="note">Independent reseller of IBRAQ perfumes. This is not the official IBRAQ store.</p>
+<button type="button" id="up"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg><span id="upword">Back to top</span></button>
 </div>
 </footer>
 <button type="button" id="rise" class="off" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
@@ -735,7 +736,7 @@ html[lang=ar] .tiles h3.sr{font:500 17px/1.35 'El Messiri',Marcellus,serif}
   addEventListener('resize', fitName);
   // The small arrow shows only while the shopper scrolls back up, well down the page, and makes way for the big one at the bottom.
   let lastY = scrollY, goingUp = false, tall = 0;
-  const float = () => $('rise').classList.toggle('off', !goingUp || scrollY < innerHeight * 1.5 || $('up').getBoundingClientRect().top < innerHeight - $('bar').offsetHeight);
+  const float = () => $('rise').classList.toggle('off', !goingUp || scrollY < innerHeight * 1.5 || $('sign').getBoundingClientRect().top < innerHeight - $('bar').offsetHeight);
   addEventListener('scroll', () => { const d = scrollY - lastY, h = document.documentElement.scrollHeight; if (h !== tall) { tall = h; lastY = scrollY; } else if (Math.abs(d) > 8) { goingUp = d < 0; lastY = scrollY; } float(); }, {passive: true}); addEventListener('resize', float);
   const barSize = new ResizeObserver(() => { document.body.style.setProperty('--bar', $('bar').offsetHeight + 'px'); float(); }); barSize.observe($('bar'));
   $('rise').onclick = $('up').onclick = () => { scrollTo({top: 0}); $('menu').firstElementChild.focus({preventScroll: true}); };

@@ -59,7 +59,7 @@ const [, , root, shots, tag] = process.argv;
     await p.waitForTimeout(300); await p.reload();
     ok('kept on reload', (await p.inputValue('#paddress')).length > 5 && await p.isChecked('#delivery'));
     ok('overflow', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    ok('footer clear', await p.evaluate(() => { scrollTo({top: 1e6, behavior: 'instant'}); return document.querySelector('#note').getBoundingClientRect().bottom <= document.querySelector('#bar').getBoundingClientRect().top; }));
+    ok('footer clear', await p.evaluate(() => { scrollTo({top: 1e6, behavior: 'instant'}); return document.querySelector('#up').getBoundingClientRect().bottom <= document.querySelector('#bar').getBoundingClientRect().top; }));
     await p.click('#ship'); ok('untick removes details, keeps name', /Sara|سارة/.test(await txt()) && !/Hamra|الحمرا|123|١٢٣/.test(await txt()));
     await p.click('#see'); await p.click('#clear');
     ok('clear wipes', !await p.evaluate(() => /Sara|سارة/.test(localStorage.getItem('ibraq-person'))) && !await p.isVisible('#bar'));
